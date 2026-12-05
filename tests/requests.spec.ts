@@ -102,3 +102,45 @@ test('the status page rejects an unknown reference', async ({ page }) => {
   const response = await page.goto('/id/requests/REQ-DOES-NOT-EXIST');
   expect(response?.status()).toBe(404);
 });
+
+test('SOS requires a deliberate hold, then creates a top-priority request', async ({ page }) => {
+  await page.goto('/id/sos');
+
+  // Located by test id: the visible label changes to "Terus tahan..." while
+  // the button is held, so a name-based locator stops matching mid-press.
+  const sos = page.getByTestId('sos-button');
+
+  // A brief tap must not fire: that is the whole point of press-and-hold.
+  await sos.dispatchEvent('pointerdown');
+  await page.waitForTimeout(300);
+  await sos.dispatchEvent('pointerup');
+  await page.waitForTimeout(1500);
+  await expect(page).toHaveURL(/\/id\/sos$/);
+
+  // Holding past the threshold sends it.
+  await sos.dispatchEvent('pointerdown');
+  await expect(page).toHaveURL(/\/id\/requests\/REQ-/, { timeout: 10_000 });
+  const reference = new URL(page.url()).pathname.split('/').pop()!;
+
+  // An SOS is unassigned on purpose: it fans out instead of going to one
+  // guard, and it sorts above ordinary requests in the queue.
+  await expect(page.getByText('Menunggu petugas')).toBeVisible();
+
+  await page.goto('/id/guard');
+  const first = page.getByRole('region', { name: 'Permintaan aktif' }).locator('li').first();
+  await expect(first).toContainText(reference);
+  await expect(first).toContainText('SOS');
+});
+
+test('SOS is operable from the keyboard alone', async ({ page }) => {
+  await page.goto('/id/sos');
+
+  const sos = page.getByTestId('sos-button');
+  await sos.focus();
+  await expect(sos).toBeFocused();
+
+  // Holding Space is the keyboard equivalent of the press-and-hold.
+  await page.keyboard.down(' ');
+  await expect(page).toHaveURL(/\/id\/requests\/REQ-/, { timeout: 10_000 });
+  await page.keyboard.up(' ');
+});

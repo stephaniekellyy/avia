@@ -104,7 +104,8 @@
       "stairs": "Bantu naik atau turun tangga",
       "escort": "Pendampingan atau pemandu",
       "medical": "Bantuan medis",
-      "other": "Lainnya"
+      "other": "Lainnya",
+      "sos": "SOS Darurat"
     },
     "noteLabel": "Catatan",
     "notePlaceholder": "Contoh: saya menunggu di depan lift",
@@ -133,21 +134,14 @@
   },
   "sos": {
     "title": "SOS darurat",
-    "intro": "Gunakan hanya untuk keadaan darurat. Semua petugas dan pos keamanan akan diberi tahu sekaligus.",
+    "intro": "Gunakan hanya untuk keadaan darurat. Semua petugas dan pos keamanan diberi tahu sekaligus.",
     "hold": "Tahan 1,5 detik untuk mengirim SOS",
     "holding": "Terus tahan...",
-    "triggered": "SOS terkirim",
-    "triggeredBody": "Lokasi Anda telah dibagikan. Tetap di tempat jika aman.",
-    "cancel": "Batalkan (alarm palsu)",
-    "cancelled": "SOS dibatalkan",
-    "notified": "Diberi tahu:",
-    "recipients": [
-      "Satpam Budi - Lantai 1",
-      "Satpam Agus - Lantai 3",
-      "Pos Keamanan - Lantai 2",
-      "Pengelola Gedung",
-      "Kontak darurat - Ibu Sari"
-    ]
+    "sending": "Mengirim SOS...",
+    "locationHeading": "Lokasi yang akan dibagikan",
+    "noLocationStillSends": "SOS tetap dikirim meskipun lokasi belum terdeteksi. Petugas akan menghubungi Anda.",
+    "notified": "Akan diberi tahu",
+    "fanoutNote": "Berbeda dengan permintaan biasa, SOS tidak diberikan ke satu petugas saja, tetapi muncul di antrean semua petugas dengan prioritas tertinggi."
   },
   "navigation": {
     "title": "Navigasi aksesibel",

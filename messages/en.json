@@ -104,7 +104,8 @@
       "stairs": "Help up or down stairs",
       "escort": "Escort or guide",
       "medical": "Medical help",
-      "other": "Other"
+      "other": "Other",
+      "sos": "Emergency SOS"
     },
     "noteLabel": "Note",
     "notePlaceholder": "For example: I am waiting in front of the lift",
@@ -136,18 +137,11 @@
     "intro": "For emergencies only. Every guard and the security post are notified at the same time.",
     "hold": "Hold for 1.5 seconds to send SOS",
     "holding": "Keep holding...",
-    "triggered": "SOS sent",
-    "triggeredBody": "Your location has been shared. Stay where you are if it is safe to do so.",
-    "cancel": "Cancel (false alarm)",
-    "cancelled": "SOS cancelled",
-    "notified": "Notified:",
-    "recipients": [
-      "Guard Budi - Floor 1",
-      "Guard Agus - Floor 3",
-      "Security Post - Floor 2",
-      "Building Manager",
-      "Emergency contact - Mrs Sari"
-    ]
+    "sending": "Sending SOS...",
+    "locationHeading": "Location that will be shared",
+    "noLocationStillSends": "The SOS is sent even if your location was not detected. A guard will contact you.",
+    "notified": "Will be notified",
+    "fanoutNote": "Unlike an ordinary request, an SOS is not given to a single guard: it appears at the top of every guard's queue."
   },
   "navigation": {
     "title": "Accessible routing",
