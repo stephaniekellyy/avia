@@ -14,6 +14,7 @@ const routes = [
   '/map',
   '/admin/zones',
   '/p/qr-l3-lift-barat',
+  '/requests',
   '/navigation',
   '/facilities',
   '/report',

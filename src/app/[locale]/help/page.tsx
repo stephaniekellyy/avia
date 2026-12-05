@@ -1,6 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { HelpRequestDemo } from '@/components/help-request-demo';
+import { HelpRequestForm } from '@/components/help-request-form';
+import { submitRequest } from '@/lib/request-actions';
 import { resolveLocation } from '@/lib/location';
+import { getCurrentUser } from '@/lib/session';
 import { listZones, zoneFullName } from '@/lib/zones';
 
 export default async function HelpPage({
@@ -15,9 +17,8 @@ export default async function HelpPage({
 
   const types = ['wheelchair', 'stairs', 'escort', 'medical', 'other'] as const;
 
-  // Pre-fill the location from the tiered resolver. The person can always
-  // override it, and an unresolved location must never block the request.
   const resolved = await resolveLocation();
+  const user = await getCurrentUser();
 
   const zones = listZones().map((zone) => ({
     id: zone.id,
@@ -31,7 +32,10 @@ export default async function HelpPage({
         <p className="mt-2 max-w-prose text-base">{t('intro')}</p>
       </div>
 
-      <HelpRequestDemo
+      <HelpRequestForm
+        action={submitRequest}
+        locale={locale}
+        signedIn={!!user}
         zones={zones}
         defaultZoneId={resolved.zone?.id ?? null}
         resolved={{
@@ -45,13 +49,10 @@ export default async function HelpPage({
           types: Object.fromEntries(types.map((type) => [type, t(`types.${type}`)])),
           noteLabel: t('noteLabel'),
           notePlaceholder: t('notePlaceholder'),
+          nameLabel: t('nameLabel'),
+          namePlaceholder: t('namePlaceholder'),
           locationLabel: t('locationLabel'),
           submit: t('submit'),
-          sent: t('sent'),
-          accepted: t('accepted'),
-          onTheWay: t('onTheWay'),
-          reset: t('reset'),
-          statusHeading: t('statusHeading'),
           detectedLabel: tLoc('detected'),
           unknownLocation: tLoc('unknown'),
           unknownHint: tLoc('unknownHint'),

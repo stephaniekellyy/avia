@@ -33,3 +33,7 @@ npm-debug.log*
 
 # typescript
 *.tsbuildinfo
+
+# Mutable demo data. The app recreates it on first write, and the e2e suite
+# submits real requests into it, so tracking it would produce noisy diffs.
+/data/requests.json

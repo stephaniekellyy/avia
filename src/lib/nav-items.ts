@@ -4,6 +4,7 @@ export type NavKey =
   | 'home'
   | 'help'
   | 'sos'
+  | 'requests'
   | 'map'
   | 'navigation'
   | 'facilities'
@@ -18,6 +19,7 @@ export const navHref: Record<NavKey, string> = {
   home: '/',
   help: '/help',
   sos: '/sos',
+  requests: '/requests',
   map: '/map',
   navigation: '/navigation',
   facilities: '/facilities',
@@ -35,7 +37,7 @@ export const navHref: Record<NavKey, string> = {
  * gated, which the plan defers to a real auth implementation.
  */
 const byRole: Record<Role, NavKey[]> = {
-  user: ['home', 'help', 'sos', 'map', 'navigation', 'facilities', 'report', 'profile'],
+  user: ['home', 'help', 'sos', 'requests', 'map', 'navigation', 'facilities', 'report', 'profile'],
   guard: ['home', 'guard', 'map', 'facilities', 'report'],
   control_room: ['home', 'guard', 'admin', 'map', 'facilities'],
   admin: ['home', 'admin', 'adminZones', 'map', 'facilities', 'report', 'designSystem'],
