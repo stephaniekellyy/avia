@@ -4,24 +4,28 @@ export type NavKey =
   | 'home'
   | 'help'
   | 'sos'
+  | 'map'
   | 'navigation'
   | 'facilities'
   | 'report'
   | 'profile'
   | 'guard'
   | 'admin'
+  | 'adminZones'
   | 'designSystem';
 
 export const navHref: Record<NavKey, string> = {
   home: '/',
   help: '/help',
   sos: '/sos',
+  map: '/map',
   navigation: '/navigation',
   facilities: '/facilities',
   report: '/report',
   profile: '/profile',
   guard: '/guard',
   admin: '/admin',
+  adminZones: '/admin/zones',
   designSystem: '/design-system',
 };
 
@@ -31,15 +35,15 @@ export const navHref: Record<NavKey, string> = {
  * gated, which the plan defers to a real auth implementation.
  */
 const byRole: Record<Role, NavKey[]> = {
-  user: ['home', 'help', 'sos', 'navigation', 'facilities', 'report', 'profile'],
-  guard: ['home', 'guard', 'facilities', 'report'],
-  control_room: ['home', 'guard', 'admin', 'facilities'],
-  admin: ['home', 'admin', 'facilities', 'report', 'designSystem'],
-  maintenance: ['home', 'report', 'facilities'],
-  disability_services: ['home', 'admin', 'profile', 'facilities'],
+  user: ['home', 'help', 'sos', 'map', 'navigation', 'facilities', 'report', 'profile'],
+  guard: ['home', 'guard', 'map', 'facilities', 'report'],
+  control_room: ['home', 'guard', 'admin', 'map', 'facilities'],
+  admin: ['home', 'admin', 'adminZones', 'map', 'facilities', 'report', 'designSystem'],
+  maintenance: ['home', 'report', 'map', 'facilities'],
+  disability_services: ['home', 'admin', 'profile', 'map', 'facilities'],
 };
 
 export function navKeysFor(role: Role | null): NavKey[] {
-  if (!role) return ['home', 'designSystem'];
+  if (!role) return ['home', 'map', 'designSystem'];
   return byRole[role];
 }

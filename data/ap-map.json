@@ -1,0 +1,20 @@
+{
+  "comment": "Access-point to zone mapping. SIMULATED: the campus Wi-Fi controller is not integrated, so these identifiers are invented. The structure is real, mirroring how the existing Wi-Fi attendance system derives a room from the AP a device is associated with. If campus IT ever grants read-only controller or subnet access, only the contents of this file change - identifierType already allows bssid, subnet_cidr, ap_name or radius_nas_id.",
+  "entries": [
+    { "identifier": "AP-LD-LOBI-01", "identifierType": "ap_name", "zoneId": "ld-plaza", "confidence": 0.9 },
+    { "identifier": "AP-LD-POLI-01", "identifierType": "ap_name", "zoneId": "ld-poliklinik", "confidence": 0.9 },
+    { "identifier": "AP-LD-KANTIN-01", "identifierType": "ap_name", "zoneId": "ld-kantin", "confidence": 0.85 },
+    { "identifier": "AP-L1-BARAT-01", "identifierType": "ap_name", "zoneId": "l1-lift-west", "confidence": 0.9 },
+    { "identifier": "AP-L1-L-BLOCK-01", "identifierType": "ap_name", "zoneId": "l1-l-block", "confidence": 0.9 },
+    { "identifier": "AP-L1-K-BLOCK-01", "identifierType": "ap_name", "zoneId": "l1-k-block", "confidence": 0.9 },
+    { "identifier": "AP-L2-BARAT-01", "identifierType": "ap_name", "zoneId": "l2-lift-west", "confidence": 0.9 },
+    { "identifier": "AP-L2-L-BLOCK-01", "identifierType": "ap_name", "zoneId": "l2-l-block", "confidence": 0.9 },
+    { "identifier": "AP-L2-K-BLOCK-01", "identifierType": "ap_name", "zoneId": "l2-k-block", "confidence": 0.9 },
+    { "identifier": "AP-L3-BARAT-01", "identifierType": "ap_name", "zoneId": "l3-lift-west", "confidence": 0.9 },
+    { "identifier": "AP-L3-L-BLOCK-01", "identifierType": "ap_name", "zoneId": "l3-l-block", "confidence": 0.9 },
+    { "identifier": "AP-L3-HALL-01", "identifierType": "ap_name", "zoneId": "l3-hall", "confidence": 0.85 },
+    { "identifier": "10.21.1.0/24", "identifierType": "subnet_cidr", "zoneId": "l1-koridor", "confidence": 0.6 },
+    { "identifier": "10.21.2.0/24", "identifierType": "subnet_cidr", "zoneId": "l2-koridor", "confidence": 0.6 },
+    { "identifier": "10.21.3.0/24", "identifierType": "subnet_cidr", "zoneId": "l3-koridor", "confidence": 0.6 }
+  ]
+}

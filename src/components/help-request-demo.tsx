@@ -9,15 +9,22 @@ import { cn } from '@/lib/cn';
 /**
  * Help request flow, demo version.
  *
- * Choosing a type, picking a location and submitting all work, and the status
- * then advances on a timer so the full requester experience can be shown. No
- * request leaves the browser: the real submission, location resolver and guard
- * assignment arrive in Tasks 4, 6 and 7.
+ * The location arrives pre-filled from the tiered resolver and is always
+ * overridable. Submitting advances the status on a timer so the requester's
+ * experience can be shown end to end. Nothing leaves the browser: real
+ * submission, guard assignment and escalation are later tasks.
  */
 type Stage = 'form' | 'sent' | 'accepted' | 'onTheWay';
 
 export interface HelpRequestDemoProps {
-  zones: string[];
+  zones: Array<{ id: string; label: string }>;
+  defaultZoneId: string | null;
+  resolved: {
+    sourceLabel: string;
+    confidence: number;
+    simulated: boolean;
+    detected: string | null;
+  };
   labels: {
     chooseType: string;
     types: Record<string, string>;
@@ -25,21 +32,33 @@ export interface HelpRequestDemoProps {
     notePlaceholder: string;
     locationLabel: string;
     submit: string;
-    sending: string;
     sent: string;
     accepted: string;
     onTheWay: string;
     reset: string;
     statusHeading: string;
+    detectedLabel: string;
+    unknownLocation: string;
+    unknownHint: string;
+    confidenceLabel: string;
+    simulated: string;
+    overrideHint: string;
   };
 }
 
-export function HelpRequestDemo({ zones, labels }: HelpRequestDemoProps) {
+export function HelpRequestDemo({
+  zones,
+  defaultZoneId,
+  resolved,
+  labels,
+}: HelpRequestDemoProps) {
   const typeKeys = Object.keys(labels.types);
   const [selected, setSelected] = React.useState<string>(typeKeys[0]);
-  const [zone, setZone] = React.useState(zones[0]);
+  const [zoneId, setZoneId] = React.useState<string>(defaultZoneId ?? zones[0]?.id ?? '');
   const [note, setNote] = React.useState('');
   const [stage, setStage] = React.useState<Stage>('form');
+
+  const zoneLabel = zones.find((zone) => zone.id === zoneId)?.label ?? '';
 
   // Advance the demo status so the requester's view can be demonstrated.
   React.useEffect(() => {
@@ -62,7 +81,6 @@ export function HelpRequestDemo({ zones, labels }: HelpRequestDemoProps) {
       <Card>
         <CardTitle>{labels.statusHeading}</CardTitle>
         <CardBody>
-          {/* Announced to screen readers as the demo status advances. */}
           <div role="status" aria-live="polite" aria-atomic="true">
             <StatusBadge tone={tone} label={label} />
           </div>
@@ -74,7 +92,7 @@ export function HelpRequestDemo({ zones, labels }: HelpRequestDemoProps) {
             </div>
             <div className="flex gap-2">
               <dt className="font-semibold">{labels.locationLabel}:</dt>
-              <dd>{zone}</dd>
+              <dd>{zoneLabel}</dd>
             </div>
             {note && (
               <div className="flex gap-2">
@@ -100,6 +118,53 @@ export function HelpRequestDemo({ zones, labels }: HelpRequestDemoProps) {
         setStage('sent');
       }}
     >
+      {/* Location first: the resolver's confidence has to be visible, never
+          hidden behind an assumption that it got it right. */}
+      <Card>
+        <CardTitle as="h2">{labels.locationLabel}</CardTitle>
+        <CardBody>
+          {resolved.detected ? (
+            <>
+              <p className="text-lg font-semibold">{resolved.detected}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <StatusBadge
+                  tone={resolved.confidence >= 0.9 ? 'success' : 'info'}
+                  label={`${labels.detectedLabel}: ${resolved.sourceLabel}`}
+                />
+                <StatusBadge
+                  tone="info"
+                  label={`${labels.confidenceLabel} ${Math.round(resolved.confidence * 100)}%`}
+                />
+                {resolved.simulated && <StatusBadge tone="warning" label={labels.simulated} />}
+              </div>
+            </>
+          ) : (
+            <>
+              <StatusBadge tone="warning" label={labels.unknownLocation} />
+              <p className="mt-2 text-sm">{labels.unknownHint}</p>
+            </>
+          )}
+
+          <div className="mt-4">
+            <label htmlFor="zone" className="block font-semibold">
+              {labels.overrideHint}
+            </label>
+            <select
+              id="zone"
+              value={zoneId}
+              onChange={(event) => setZoneId(event.target.value)}
+              className="target mt-1 w-full rounded-card border border-border bg-white px-3 py-2 text-base"
+            >
+              {zones.map((zone) => (
+                <option key={zone.id} value={zone.id}>
+                  {zone.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </CardBody>
+      </Card>
+
       <fieldset className="rounded-card border border-border bg-blue-50 p-4">
         <legend className="px-1 text-lg font-semibold">{labels.chooseType}</legend>
 
@@ -125,24 +190,6 @@ export function HelpRequestDemo({ zones, labels }: HelpRequestDemoProps) {
           ))}
         </div>
       </fieldset>
-
-      <div>
-        <label htmlFor="zone" className="block font-semibold">
-          {labels.locationLabel}
-        </label>
-        <select
-          id="zone"
-          value={zone}
-          onChange={(event) => setZone(event.target.value)}
-          className="target mt-1 w-full rounded-card border border-border bg-white px-3 py-2 text-base sm:max-w-sm"
-        >
-          {zones.map((value) => (
-            <option key={value} value={value}>
-              {value}
-            </option>
-          ))}
-        </select>
-      </div>
 
       <div>
         <label htmlFor="note" className="block font-semibold">

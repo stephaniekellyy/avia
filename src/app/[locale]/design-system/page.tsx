@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { Card, CardBody, CardTitle } from '@/components/ui/card';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { TableScroll } from '@/components/ui/table-scroll';
 import { contrastRatio, formatRatio } from '@/lib/contrast';
 import { palette, requiredRatio, tokenPairs } from '@/lib/tokens';
 
@@ -39,7 +40,8 @@ export default async function DesignSystemPage({
           {t('paletteHeading')}
         </h2>
 
-        <div className="mt-4 overflow-x-auto rounded-card border border-border">
+        <div className="mt-4">
+          <TableScroll label={t('paletteTable')}>
           <table className="w-full border-collapse text-left text-sm">
             <thead className="bg-blue-50">
               <tr>
@@ -100,6 +102,7 @@ export default async function DesignSystemPage({
               ))}
             </tbody>
           </table>
+          </TableScroll>
         </div>
       </section>
 

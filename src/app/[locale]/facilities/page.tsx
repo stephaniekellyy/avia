@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { StatusBadge, type StatusTone } from '@/components/ui/status-badge';
+import { TableScroll } from '@/components/ui/table-scroll';
 
 /**
  * Facility status, demo version. Static data; admin-driven status and the
@@ -39,7 +40,7 @@ export default async function FacilitiesPage({
         <p className="mt-2 max-w-prose text-base">{t('intro')}</p>
       </div>
 
-      <div className="overflow-x-auto rounded-card border border-border">
+      <TableScroll label={t('caption')}>
         <table className="w-full border-collapse text-left text-base">
           <caption className="px-4 py-3 text-left text-sm">{t('caption')}</caption>
           <thead className="bg-blue-50">
@@ -72,7 +73,7 @@ export default async function FacilitiesPage({
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
     </div>
   );
 }

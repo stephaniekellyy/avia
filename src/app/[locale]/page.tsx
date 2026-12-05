@@ -15,6 +15,7 @@ import { activeNeeds, isProfileExpired, localisedTitle } from '@/lib/users';
 const features = [
   { href: '/help', key: 'help', icon: 'M12 5v14M5 12h14' },
   { href: '/sos', key: 'sos', icon: 'M12 3v9m0 4h.01' },
+  { href: '/map', key: 'map', icon: 'M4 6l6-2 4 2 6-2v14l-6 2-4-2-6 2z' },
   { href: '/navigation', key: 'navigation', icon: 'M3 11l18-8-8 18-2-8z' },
   { href: '/facilities', key: 'facilities', icon: 'M4 20V8l8-5 8 5v12' },
   { href: '/report', key: 'report', icon: 'M6 3h9l3 3v15H6z' },

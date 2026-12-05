@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { TableScroll } from '@/components/ui/table-scroll';
 
 /**
  * TASK 1 PLACEHOLDER - building manager dashboard.
@@ -21,7 +22,7 @@ export default async function AdminPage({
         <p className="mt-2 max-w-prose text-base">{t('intro')}</p>
       </div>
 
-      <div className="overflow-x-auto rounded-card border border-border">
+      <TableScroll label={t('tableCaption')}>
         <table className="w-full border-collapse text-left text-base">
           <caption className="px-4 py-3 text-left text-sm">{t('tableCaption')}</caption>
           <thead className="bg-blue-50">
@@ -48,7 +49,7 @@ export default async function AdminPage({
             </tr>
           </tbody>
         </table>
-      </div>
+      </TableScroll>
     </div>
   );
 }
