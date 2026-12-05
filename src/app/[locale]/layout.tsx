@@ -1,11 +1,14 @@
-import type { Metadata, Viewport } from 'next';
+import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing, type Locale } from '@/i18n/routing';
 import { AppShell } from '@/components/app-shell';
+import { HtmlLangSync } from '@/components/html-lang-sync';
 import { ServiceWorkerRegistrar } from '@/components/service-worker-registrar';
-import '../globals.css';
+import { getCurrentUser } from '@/lib/session';
+import { signOut } from '@/lib/session-actions';
+import { navKeysFor } from '@/lib/nav-items';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -35,15 +38,10 @@ export async function generateMetadata({
   };
 }
 
-export const viewport: Viewport = {
-  themeColor: '#0B4FA8',
-  // Never block zoom: pinch-zoom is an accessibility requirement (WCAG 1.4.4).
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 5,
-  userScalable: true,
-};
-
+/**
+ * Locale layout. <html> and <body> live in the root layout; this layer adds
+ * the translation provider, the app shell and the demo session.
+ */
 export default async function LocaleLayout({
   children,
   params,
@@ -60,14 +58,23 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
 
+  const user = await getCurrentUser();
+  const t = await getTranslations({ locale, namespace: 'roles' });
+
   return (
-    <html lang={locale}>
-      <body className="font-sans antialiased">
-        <NextIntlClientProvider messages={messages}>
-          <AppShell>{children}</AppShell>
-          <ServiceWorkerRegistrar />
-        </NextIntlClientProvider>
-      </body>
-    </html>
+    <NextIntlClientProvider messages={messages}>
+      <AppShell
+        locale={locale}
+        navKeys={navKeysFor(user?.role ?? null)}
+        signOutAction={signOut}
+        user={
+          user ? { name: user.name, initials: user.initials, roleLabel: t(user.role) } : null
+        }
+      >
+        {children}
+      </AppShell>
+      <HtmlLangSync />
+      <ServiceWorkerRegistrar />
+    </NextIntlClientProvider>
   );
 }

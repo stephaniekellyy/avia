@@ -13,9 +13,32 @@
   },
   "nav": {
     "home": "Home",
+    "help": "Request Help",
+    "sos": "SOS",
+    "navigation": "Routing",
+    "facilities": "Facilities",
+    "report": "Report",
+    "profile": "Profile",
     "guard": "Guard",
     "admin": "Admin",
     "designSystem": "Design System"
+  },
+  "roles": {
+    "user": "Person with a disability",
+    "guard": "Security Guard",
+    "control_room": "Security Post",
+    "admin": "Building Manager",
+    "maintenance": "Maintenance",
+    "disability_services": "Disability Services"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "loginTitle": "Choose a demo account",
+    "loginIntro": "Click an account to sign in. There are no passwords in this demo build.",
+    "demoHeading": "About the demo accounts",
+    "simulated": "SIMULATED",
+    "demoBody": "Every account is a fictional persona. No real student data is used, and the session is only stored in your browser cookie."
   },
   "landing": {
     "title": "Welcome to Avia",
@@ -40,6 +63,8 @@
     ],
     "profileHeading": "My profile",
     "profileEdit": "Edit profile",
+    "profileExpired": "Temporary profile has expired",
+    "notSignedIn": "You are not signed in. Choose a demo account to see a profile and accessibility needs.",
     "featuresHeading": "Features",
     "demoNoteHeading": "Demo note",
     "demoNoteBody": "This is a prototype. Help requests, facility status and notifications are simulated and are not sent to real guards."
@@ -208,6 +233,11 @@
     "buttonsHeading": "Buttons and target sizes",
     "statusHeading": "Status labels",
     "targetNote": "Minimum target is 44x44 px, and 48x48 px for help and SOS actions."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The address you opened is not available. Please return to the home page.",
+    "backHome": "Back to home"
   },
   "status": {
     "sent": "Request sent",

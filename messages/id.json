@@ -13,9 +13,32 @@
   },
   "nav": {
     "home": "Beranda",
+    "help": "Minta Bantuan",
+    "sos": "SOS",
+    "navigation": "Navigasi",
+    "facilities": "Fasilitas",
+    "report": "Lapor",
+    "profile": "Profil",
     "guard": "Petugas",
     "admin": "Admin",
     "designSystem": "Sistem Desain"
+  },
+  "roles": {
+    "user": "Pengguna dengan disabilitas",
+    "guard": "Satpam",
+    "control_room": "Pos Keamanan",
+    "admin": "Pengelola Gedung",
+    "maintenance": "Pemeliharaan",
+    "disability_services": "Layanan Disabilitas"
+  },
+  "auth": {
+    "signIn": "Masuk",
+    "signOut": "Keluar",
+    "loginTitle": "Pilih akun demo",
+    "loginIntro": "Klik salah satu akun untuk masuk. Tidak ada kata sandi pada versi demo ini.",
+    "demoHeading": "Catatan akun demo",
+    "simulated": "SIMULASI",
+    "demoBody": "Semua akun adalah persona fiktif. Tidak ada data mahasiswa sungguhan, dan sesi hanya disimpan di cookie peramban Anda."
   },
   "landing": {
     "title": "Selamat datang di Avia",
@@ -40,6 +63,8 @@
     ],
     "profileHeading": "Profil saya",
     "profileEdit": "Ubah profil",
+    "profileExpired": "Profil sementara sudah berakhir",
+    "notSignedIn": "Anda belum masuk. Pilih akun demo untuk melihat profil dan kebutuhan aksesibilitas.",
     "featuresHeading": "Fitur",
     "demoNoteHeading": "Catatan demo",
     "demoNoteBody": "Ini adalah prototipe. Permintaan bantuan, status fasilitas, dan notifikasi disimulasikan dan tidak dikirim ke petugas sungguhan."
@@ -208,6 +233,11 @@
     "buttonsHeading": "Tombol dan ukuran target",
     "statusHeading": "Label status",
     "targetNote": "Target minimum 44x44 piksel, dan 48x48 piksel untuk tombol bantuan dan SOS."
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Alamat yang Anda buka tidak tersedia. Silakan kembali ke beranda.",
+    "backHome": "Kembali ke beranda"
   },
   "status": {
     "sent": "Permintaan terkirim",

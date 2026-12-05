@@ -1,0 +1,170 @@
+{
+  "comment": "Demo cast for Avia. Synthetic personas only - never real students' disability data. Seeded for the BINUS Syahdan building demo.",
+  "users": [
+    {
+      "id": "u-admin-01",
+      "name": "Hendra Wijaya",
+      "initials": "HW",
+      "role": "admin",
+      "titleId": "Pengelola Gedung",
+      "titleEn": "Building Manager",
+      "phone": "0811-2000-001",
+      "needs": []
+    },
+    {
+      "id": "u-user-01",
+      "name": "Dina Pratiwi",
+      "initials": "DP",
+      "role": "user",
+      "titleId": "Mahasiswa - School of Computer Science",
+      "titleEn": "Student - School of Computer Science",
+      "phone": "0812-3456-7890",
+      "needs": ["wheelchair", "avoidStairs", "quiet"]
+    },
+    {
+      "id": "u-user-02",
+      "name": "Rizky Hidayat",
+      "initials": "RH",
+      "role": "user",
+      "titleId": "Mahasiswa - School of Design",
+      "titleEn": "Student - School of Design",
+      "phone": "0812-3456-7891",
+      "needs": ["blind"]
+    },
+    {
+      "id": "u-user-03",
+      "name": "Maya Sari",
+      "initials": "MS",
+      "role": "user",
+      "titleId": "Staf Akademik",
+      "titleEn": "Academic Staff",
+      "phone": "0812-3456-7892",
+      "needs": ["lowVision"]
+    },
+    {
+      "id": "u-user-04",
+      "name": "Bagus Setiawan",
+      "initials": "BS",
+      "role": "user",
+      "titleId": "Mahasiswa - School of Computer Science",
+      "titleEn": "Student - School of Computer Science",
+      "phone": "0812-3456-7893",
+      "needs": ["deaf"]
+    },
+    {
+      "id": "u-user-05",
+      "name": "Nadia Putri",
+      "initials": "NP",
+      "role": "user",
+      "titleId": "Mahasiswa - School of Accounting",
+      "titleEn": "Student - School of Accounting",
+      "phone": "0812-3456-7894",
+      "needs": ["hardOfHearing"]
+    },
+    {
+      "id": "u-user-06",
+      "name": "Fajar Nugroho",
+      "initials": "FN",
+      "role": "user",
+      "titleId": "Mahasiswa - School of Civil Engineering",
+      "titleEn": "Student - School of Civil Engineering",
+      "phone": "0812-3456-7895",
+      "needs": ["mobility", "avoidStairs"]
+    },
+    {
+      "id": "u-user-07",
+      "name": "Intan Permata",
+      "initials": "IP",
+      "role": "user",
+      "titleId": "Mahasiswa - School of DKV",
+      "titleEn": "Student - School of Visual Communication Design",
+      "phone": "0812-3456-7896",
+      "needs": ["neurodivergent", "quiet"]
+    },
+    {
+      "id": "u-user-08",
+      "name": "Yoga Saputra",
+      "initials": "YS",
+      "role": "user",
+      "titleId": "Mahasiswa - cedera sementara",
+      "titleEn": "Student - temporary injury",
+      "phone": "0812-3456-7897",
+      "needs": ["temporary", "avoidStairs"],
+      "validUntil": "2027-03-31"
+    },
+    {
+      "id": "u-guard-01",
+      "name": "Budi Santoso",
+      "initials": "BS",
+      "role": "guard",
+      "titleId": "Satpam - Pos Lantai 1",
+      "titleEn": "Security Guard - Floor 1 Post",
+      "phone": "0813-1000-001",
+      "post": "Lantai 1",
+      "needs": []
+    },
+    {
+      "id": "u-guard-02",
+      "name": "Agus Prasetyo",
+      "initials": "AP",
+      "role": "guard",
+      "titleId": "Satpam - Pos Lantai 3",
+      "titleEn": "Security Guard - Floor 3 Post",
+      "phone": "0813-1000-002",
+      "post": "Lantai 3",
+      "needs": []
+    },
+    {
+      "id": "u-guard-03",
+      "name": "Dedi Kurniawan",
+      "initials": "DK",
+      "role": "guard",
+      "titleId": "Satpam - Gerbang Utama",
+      "titleEn": "Security Guard - Main Gate",
+      "phone": "0813-1000-003",
+      "post": "Lantai Dasar",
+      "needs": []
+    },
+    {
+      "id": "u-guard-04",
+      "name": "Eko Wahyudi",
+      "initials": "EW",
+      "role": "guard",
+      "titleId": "Satpam - Pos Lantai 2",
+      "titleEn": "Security Guard - Floor 2 Post",
+      "phone": "0813-1000-004",
+      "post": "Lantai 2",
+      "needs": []
+    },
+    {
+      "id": "u-control-01",
+      "name": "Rudi Hartono",
+      "initials": "RH",
+      "role": "control_room",
+      "titleId": "Pos Keamanan - Ruang Kontrol Lantai 2",
+      "titleEn": "Security Post - Floor 2 Control Room",
+      "phone": "0813-2000-001",
+      "needs": []
+    },
+    {
+      "id": "u-maint-01",
+      "name": "Slamet Riyadi",
+      "initials": "SR",
+      "role": "maintenance",
+      "titleId": "Teknisi Pemeliharaan",
+      "titleEn": "Maintenance Technician",
+      "phone": "0814-3000-001",
+      "needs": []
+    },
+    {
+      "id": "u-dss-01",
+      "name": "Ratna Dewi",
+      "initials": "RD",
+      "role": "disability_services",
+      "titleId": "Layanan Disabilitas Mahasiswa",
+      "titleEn": "Student Disability Services",
+      "phone": "0815-4000-001",
+      "needs": []
+    }
+  ]
+}

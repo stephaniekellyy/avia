@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Card, CardBody, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { getCurrentUser } from '@/lib/session';
 
 /**
  * Profile and accessibility needs, demo version. Selections are not persisted;
@@ -16,6 +17,7 @@ export default async function ProfilePage({
   setRequestLocale(locale);
   const t = await getTranslations('profile');
   const tn = await getTranslations('needs');
+  const user = await getCurrentUser();
 
   const needKeys = [
     'wheelchair',
@@ -47,7 +49,7 @@ export default async function ProfilePage({
               </label>
               <input
                 id="profile-name"
-                defaultValue="Dina Pratiwi"
+                defaultValue={user?.name ?? ''}
                 className="target mt-1 w-full rounded-card border border-border bg-white px-3 py-2 text-base"
               />
             </div>
@@ -58,7 +60,7 @@ export default async function ProfilePage({
               <input
                 id="profile-phone"
                 type="tel"
-                defaultValue="0812-3456-7890"
+                defaultValue={user?.phone ?? ''}
                 className="target mt-1 w-full rounded-card border border-border bg-white px-3 py-2 text-base"
               />
             </div>
@@ -79,7 +81,7 @@ export default async function ProfilePage({
                     type="checkbox"
                     name="needs"
                     value={key}
-                    defaultChecked={['wheelchair', 'avoidStairs', 'quiet'].includes(key)}
+                    defaultChecked={user?.needs.includes(key) ?? false}
                     className="size-5"
                   />
                   {tn(key)}

@@ -3,21 +3,15 @@ import { Link } from '@/i18n/routing';
 import { BannerCarousel } from '@/components/banner-carousel';
 import { Card, CardBody, CardTitle } from '@/components/ui/card';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { getCurrentUser } from '@/lib/session';
+import { activeNeeds, isProfileExpired, localisedTitle } from '@/lib/users';
 
 /**
  * Landing page: banner carousel, the signed-in person's profile, and a grid
  * of features that link into each part of the app.
  *
- * The profile is demo data held here as a constant. The real profile comes
- * from the JSON storage layer in Task 2.
+ * The profile comes from the JSON user store via the demo session.
  */
-const demoProfile = {
-  name: 'Dina Pratiwi',
-  role: 'Mahasiswa - School of Computer Science',
-  initials: 'DP',
-  needKeys: ['wheelchair', 'avoidStairs', 'quiet'] as const,
-};
-
 const features = [
   { href: '/help', key: 'help', icon: 'M12 5v14M5 12h14' },
   { href: '/sos', key: 'sos', icon: 'M12 3v9m0 4h.01' },
@@ -39,8 +33,10 @@ export default async function LandingPage({
   const t = await getTranslations('landing');
   const tf = await getTranslations('features');
   const tn = await getTranslations('needs');
+  const tAuth = await getTranslations('auth');
 
   const slides = t.raw('slides') as Array<{ title: string; body: string }>;
+  const user = await getCurrentUser();
 
   return (
     <div className="space-y-8">
@@ -57,34 +53,51 @@ export default async function LandingPage({
         </h2>
 
         <Card className="mt-3">
-          <div className="flex flex-wrap items-start gap-4">
-            <span
-              aria-hidden="true"
-              className="grid size-14 shrink-0 place-items-center rounded-full bg-blue-700 text-lg font-bold text-white"
-            >
-              {demoProfile.initials}
-            </span>
+          {user ? (
+            <div className="flex flex-wrap items-start gap-4">
+              <span
+                aria-hidden="true"
+                className="grid size-14 shrink-0 place-items-center rounded-full bg-blue-700 text-lg font-bold text-white"
+              >
+                {user.initials}
+              </span>
 
-            <div className="min-w-0 flex-1">
-              <p className="text-lg font-semibold">{demoProfile.name}</p>
-              <p className="text-sm">{demoProfile.role}</p>
+              <div className="min-w-0 flex-1">
+                <p className="text-lg font-semibold">{user.name}</p>
+                <p className="text-sm">{localisedTitle(user, locale)}</p>
 
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {demoProfile.needKeys.map((key) => (
-                  <li key={key}>
-                    <StatusBadge tone="info" label={tn(key)} />
-                  </li>
-                ))}
-              </ul>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {activeNeeds(user).map((key) => (
+                    <li key={key}>
+                      <StatusBadge tone="info" label={tn(key)} />
+                    </li>
+                  ))}
+                  {isProfileExpired(user) && (
+                    <li>
+                      <StatusBadge tone="warning" label={t('profileExpired')} />
+                    </li>
+                  )}
+                </ul>
+              </div>
+
+              <Link
+                href="/profile"
+                className="target inline-flex items-center rounded-card bg-blue-700 px-4 font-medium text-white hover:bg-blue-900"
+              >
+                {t('profileEdit')}
+              </Link>
             </div>
-
-            <Link
-              href="/profile"
-              className="target inline-flex items-center rounded-card bg-blue-700 px-4 font-medium text-white hover:bg-blue-900"
-            >
-              {t('profileEdit')}
-            </Link>
-          </div>
+          ) : (
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="text-base">{t('notSignedIn')}</p>
+              <Link
+                href="/login"
+                className="target inline-flex items-center rounded-card bg-blue-700 px-4 font-medium text-white hover:bg-blue-900"
+              >
+                {tAuth('signIn')}
+              </Link>
+            </div>
+          )}
         </Card>
       </section>
 

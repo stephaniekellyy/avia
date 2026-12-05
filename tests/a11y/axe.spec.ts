@@ -18,6 +18,7 @@ const routes = [
   '/guard',
   '/admin',
   '/design-system',
+  '/login',
 ] as const;
 const locales = ['id', 'en'] as const;
 
