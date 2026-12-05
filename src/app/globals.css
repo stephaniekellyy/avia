@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Avia tokens. Values mirror src/lib/tokens.ts, which is the source of truth
+ * verified by src/lib/contrast.test.ts.
+ */
+@layer base {
+  :root {
+    --avia-blue-900: #062b5b;
+    --avia-blue-700: #0b4fa8;
+    --avia-blue-500: #1a73e8;
+    --avia-blue-50: #eef4ff;
+    --avia-danger: #b3261e;
+    --avia-warning: #8a5300;
+    --avia-success: #1b5e20;
+    --avia-border: #5a7ca8;
+    --avia-surface: #ffffff;
+  }
+
+  html {
+    /* Never set a px font-size on html: it breaks user text scaling. */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--avia-surface);
+    color: var(--avia-blue-900);
+  }
+
+  /*
+   * Visible focus for keyboard users on every interactive element.
+   * blue-500 measures 4.53:1 against white, comfortably above the 3:1
+   * non-text contrast requirement, and the white offset keeps the ring
+   * visible on blue-700 surfaces too.
+   */
+  :focus-visible {
+    outline: 3px solid var(--avia-blue-500);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Only suppress the ring for pointer users, never for keyboard users. */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Headings inherit the accessible body colour by default. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--avia-blue-900);
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  /* WCAG 2.2 Target Size (Minimum): 24px is the floor, 44px is our standard. */
+  .target {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+
+  /* Help request and SOS class actions get a larger target. */
+  .target-lg {
+    min-inline-size: 3rem;
+    min-block-size: 3rem;
+  }
+
+  /* Visually hidden but available to assistive technology. */
+  .sr-only-focusable:not(:focus):not(:active) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Respect the user's motion preference (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

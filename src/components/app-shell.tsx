@@ -1,0 +1,167 @@
+'use client';
+
+import * as React from 'react';
+import { useTranslations } from 'next-intl';
+import { Link, usePathname } from '@/i18n/routing';
+import { LocaleSwitcher } from './locale-switcher';
+import { cn } from '@/lib/cn';
+
+interface NavItem {
+  href: string;
+  labelKey: 'home' | 'guard' | 'admin' | 'designSystem';
+}
+
+const navItems: NavItem[] = [
+  { href: '/', labelKey: 'home' },
+  { href: '/guard', labelKey: 'guard' },
+  { href: '/admin', labelKey: 'admin' },
+  { href: '/design-system', labelKey: 'designSystem' },
+];
+
+/**
+ * Responsive shell: a persistent sidebar from `lg` upwards, and a disclosure
+ * drawer below it. The drawer moves focus to the panel on open, traps Tab
+ * inside it, closes on Escape, and restores focus to the trigger on close.
+ */
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const t = useTranslations('app');
+  const tNav = useTranslations('nav');
+  const pathname = usePathname();
+
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const panelRef = React.useRef<HTMLDivElement>(null);
+
+  // Close the drawer on navigation so focus never strands inside a hidden panel.
+  React.useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  React.useEffect(() => {
+    if (!menuOpen) return;
+
+    const panel = panelRef.current;
+    panel?.querySelector<HTMLElement>('a, button')?.focus();
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setMenuOpen(false);
+        triggerRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== 'Tab' || !panel) return;
+
+      const focusable = Array.from(
+        panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), select'),
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
+
+  const navLinks = (
+    <ul className="space-y-1">
+      {navItems.map((item) => {
+        const isCurrent = pathname === item.href;
+        return (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              aria-current={isCurrent ? 'page' : undefined}
+              className={cn(
+                'flex items-center rounded-card px-3 py-2 text-base',
+                'target',
+                isCurrent
+                  ? 'bg-blue-700 font-semibold text-white'
+                  : 'text-blue-900 hover:bg-blue-50',
+              )}
+            >
+              {tNav(item.labelKey)}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  return (
+    <div className="min-h-dvh bg-white">
+      <a href="#main" className="sr-only-focusable absolute left-2 top-2 z-50 rounded-card bg-blue-700 px-4 py-2 text-white">
+        {t('skipToContent')}
+      </a>
+
+      <header className="border-b border-border bg-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+          <div className="flex items-center gap-3">
+            <button
+              ref={triggerRef}
+              type="button"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              onClick={() => setMenuOpen((open) => !open)}
+              className="target rounded-card border border-border px-3 text-blue-900 lg:hidden"
+            >
+              <span className="sr-only">{menuOpen ? t('closeMenu') : t('openMenu')}</span>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
+
+            <Link href="/" className="target flex flex-col justify-center px-1">
+              <span className="text-xl font-bold text-blue-700">{t('name')}</span>
+              <span className="text-xs text-blue-900">{t('tagline')}</span>
+            </Link>
+          </div>
+
+          <div className="hidden sm:block">
+            <LocaleSwitcher />
+          </div>
+        </div>
+
+        {menuOpen && (
+          <div
+            id="mobile-nav"
+            ref={panelRef}
+            className="border-t border-border px-4 py-3 lg:hidden"
+          >
+            <nav aria-label={t('mainNavigation')}>{navLinks}</nav>
+            <div className="mt-3 sm:hidden">
+              <LocaleSwitcher />
+            </div>
+          </div>
+        )}
+      </header>
+
+      <div className="mx-auto flex max-w-6xl gap-8 px-4 py-6">
+        <nav aria-label={t('mainNavigation')} className="hidden w-56 shrink-0 lg:block">
+          {navLinks}
+        </nav>
+
+        <main id="main" className="min-w-0 flex-1">
+          {children}
+        </main>
+      </div>
+
+      <footer className="border-t border-border px-4 py-6">
+        <p className="mx-auto max-w-6xl text-sm text-blue-900">
+          {t('name')} &middot; {t('taskOnePlaceholder')}
+        </p>
+      </footer>
+    </div>
+  );
+}

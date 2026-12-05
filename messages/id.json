@@ -1,0 +1,71 @@
+{
+  "app": {
+    "name": "Avia",
+    "tagline": "Bantuan aksesibilitas Gedung BINUS Syahdan",
+    "skipToContent": "Lewati ke konten utama",
+    "openMenu": "Buka menu navigasi",
+    "closeMenu": "Tutup menu navigasi",
+    "mainNavigation": "Navigasi utama",
+    "languageLabel": "Bahasa",
+    "languageIndonesian": "Bahasa Indonesia",
+    "languageEnglish": "English",
+    "taskOnePlaceholder": "Tahap 1: kerangka tampilan. Fungsi akan ditambahkan pada tahap berikutnya."
+  },
+  "nav": {
+    "home": "Beranda",
+    "guard": "Petugas",
+    "admin": "Admin",
+    "designSystem": "Sistem Desain"
+  },
+  "home": {
+    "title": "Minta bantuan",
+    "intro": "Tekan tombol di bawah untuk meminta bantuan petugas keamanan. Lokasi Anda akan dikirim bersama permintaan.",
+    "requestHelp": "Minta Bantuan",
+    "requestHelpHint": "Pilih jenis bantuan yang Anda butuhkan",
+    "sos": "SOS Darurat",
+    "sosHint": "Tahan selama 1,5 detik untuk memanggil semua petugas",
+    "statusHeading": "Status permintaan",
+    "statusEmpty": "Belum ada permintaan aktif."
+  },
+  "guard": {
+    "title": "Antrean Petugas",
+    "intro": "Daftar permintaan bantuan yang masuk akan muncul di sini.",
+    "onShift": "Sedang bertugas",
+    "queueEmpty": "Tidak ada permintaan masuk."
+  },
+  "admin": {
+    "title": "Dasbor Pengelola Gedung",
+    "intro": "Ringkasan permintaan bantuan, waktu respons petugas, dan status fasilitas.",
+    "tableCaption": "Permintaan bantuan terbaru",
+    "colTime": "Waktu",
+    "colType": "Jenis",
+    "colLocation": "Lokasi",
+    "colStatus": "Status",
+    "tableEmpty": "Belum ada data. Data akan tersedia setelah tahap penyimpanan selesai."
+  },
+  "designSystem": {
+    "title": "Sistem Desain Avia",
+    "intro": "Token warna, tipografi, dan komponen dasar beserta rasio kontras terukur.",
+    "paletteHeading": "Palet warna dan rasio kontras",
+    "colPair": "Pasangan",
+    "colMeasured": "Terukur",
+    "colRequired": "Minimum",
+    "colResult": "Hasil",
+    "pass": "Lulus",
+    "fail": "Gagal",
+    "typographyHeading": "Skala tipografi",
+    "buttonsHeading": "Tombol dan ukuran target",
+    "statusHeading": "Label status",
+    "targetNote": "Target minimum 44x44 piksel, dan 48x48 piksel untuk tombol bantuan dan SOS."
+  },
+  "status": {
+    "sent": "Permintaan terkirim",
+    "accepted": "Diterima",
+    "onTheWay": "Menuju lokasi",
+    "arrived": "Telah tiba",
+    "completed": "Selesai",
+    "operational": "Berfungsi",
+    "degraded": "Terganggu",
+    "outOfService": "Tidak berfungsi"
+  }
+}

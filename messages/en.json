@@ -1,0 +1,71 @@
+{
+  "app": {
+    "name": "Avia",
+    "tagline": "Accessibility assistance for the BINUS Syahdan building",
+    "skipToContent": "Skip to main content",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "mainNavigation": "Main navigation",
+    "languageLabel": "Language",
+    "languageIndonesian": "Bahasa Indonesia",
+    "languageEnglish": "English",
+    "taskOnePlaceholder": "Task 1: layout shell only. Behaviour arrives in later tasks."
+  },
+  "nav": {
+    "home": "Home",
+    "guard": "Guard",
+    "admin": "Admin",
+    "designSystem": "Design System"
+  },
+  "home": {
+    "title": "Request help",
+    "intro": "Use the buttons below to request help from a security guard. Your location is sent with the request.",
+    "requestHelp": "Request Help",
+    "requestHelpHint": "Choose the kind of help you need",
+    "sos": "Emergency SOS",
+    "sosHint": "Press and hold for 1.5 seconds to alert every guard",
+    "statusHeading": "Request status",
+    "statusEmpty": "No active requests."
+  },
+  "guard": {
+    "title": "Guard Queue",
+    "intro": "Incoming help requests will appear here.",
+    "onShift": "On shift",
+    "queueEmpty": "No incoming requests."
+  },
+  "admin": {
+    "title": "Building Manager Dashboard",
+    "intro": "Overview of help requests, guard response times and facility status.",
+    "tableCaption": "Most recent help requests",
+    "colTime": "Time",
+    "colType": "Type",
+    "colLocation": "Location",
+    "colStatus": "Status",
+    "tableEmpty": "No data yet. Data arrives once the storage layer is built."
+  },
+  "designSystem": {
+    "title": "Avia Design System",
+    "intro": "Colour tokens, typography and base components with their measured contrast ratios.",
+    "paletteHeading": "Palette and contrast ratios",
+    "colPair": "Pair",
+    "colMeasured": "Measured",
+    "colRequired": "Required",
+    "colResult": "Result",
+    "pass": "Pass",
+    "fail": "Fail",
+    "typographyHeading": "Typography scale",
+    "buttonsHeading": "Buttons and target sizes",
+    "statusHeading": "Status labels",
+    "targetNote": "Minimum target is 44x44 px, and 48x48 px for help and SOS actions."
+  },
+  "status": {
+    "sent": "Request sent",
+    "accepted": "Accepted",
+    "onTheWay": "On the way",
+    "arrived": "Arrived",
+    "completed": "Completed",
+    "operational": "Operational",
+    "degraded": "Degraded",
+    "outOfService": "Out of service"
+  }
+}
