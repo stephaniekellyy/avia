@@ -9,7 +9,7 @@
     "languageLabel": "Language",
     "languageIndonesian": "Bahasa Indonesia",
     "languageEnglish": "English",
-    "taskOnePlaceholder": "Task 1: layout shell only. Behaviour arrives in later tasks."
+    "taskOnePlaceholder": "Demo build. Data is not persisted yet."
   },
   "nav": {
     "home": "Home",
@@ -17,15 +17,166 @@
     "admin": "Admin",
     "designSystem": "Design System"
   },
-  "home": {
+  "landing": {
+    "title": "Welcome to Avia",
+    "intro": "Request help, find step-free routes, and check facility status in the BINUS Syahdan building.",
+    "carouselLabel": "Information banner",
+    "prev": "Previous banner",
+    "next": "Next banner",
+    "slideOf": "Banner {current} of {total}",
+    "slides": [
+      {
+        "title": "Help in one tap",
+        "body": "Choose the kind of help you need, your location is sent automatically, and the nearest guard is notified."
+      },
+      {
+        "title": "Step-free routes",
+        "body": "Avia picks routes that use lifts and ramps, avoiding stairs and any facility that is out of service."
+      },
+      {
+        "title": "Emergency SOS",
+        "body": "Hold the SOS button for 1.5 seconds to alert every guard and the security post at once."
+      }
+    ],
+    "profileHeading": "My profile",
+    "profileEdit": "Edit profile",
+    "featuresHeading": "Features",
+    "demoNoteHeading": "Demo note",
+    "demoNoteBody": "This is a prototype. Help requests, facility status and notifications are simulated and are not sent to real guards."
+  },
+  "features": {
+    "help": { "title": "Request Help", "body": "Wheelchair, stairs, escort or medical." },
+    "sos": { "title": "Emergency SOS", "body": "Alert every guard at once." },
+    "navigation": { "title": "Accessible Routing", "body": "Step-free routes using lifts and ramps." },
+    "facilities": { "title": "Facility Status", "body": "Lifts, ramps, automatic doors and toilets." },
+    "report": { "title": "Report a Barrier", "body": "Report obstacles or broken facilities." },
+    "guard": { "title": "Guard App", "body": "Incoming request queue for security staff." },
+    "admin": { "title": "Admin Dashboard", "body": "Reports and monitoring for the building manager." },
+    "designSystem": { "title": "Design System", "body": "Avia colour tokens and components." }
+  },
+  "needs": {
+    "wheelchair": "Wheelchair user",
+    "blind": "Blind",
+    "lowVision": "Low vision",
+    "deaf": "Deaf",
+    "hardOfHearing": "Hard of hearing",
+    "mobility": "Mobility impairment",
+    "neurodivergent": "Neurodivergent",
+    "temporary": "Temporary disability",
+    "avoidStairs": "Avoid stairs",
+    "quiet": "Needs quiet routes"
+  },
+  "help": {
     "title": "Request help",
-    "intro": "Use the buttons below to request help from a security guard. Your location is sent with the request.",
-    "requestHelp": "Request Help",
-    "requestHelpHint": "Choose the kind of help you need",
-    "sos": "Emergency SOS",
-    "sosHint": "Press and hold for 1.5 seconds to alert every guard",
-    "statusHeading": "Request status",
-    "statusEmpty": "No active requests."
+    "intro": "Choose the kind of help you need. You can change the location if it looks wrong.",
+    "chooseType": "Help type",
+    "types": {
+      "wheelchair": "Push my wheelchair",
+      "stairs": "Help up or down stairs",
+      "escort": "Escort or guide",
+      "medical": "Medical help",
+      "other": "Other"
+    },
+    "noteLabel": "Note",
+    "notePlaceholder": "For example: I am waiting in front of the lift",
+    "locationLabel": "Location",
+    "zones": [
+      "Ground Floor - Main Lobby",
+      "Ground Floor - Clinic",
+      "Ground Floor - Canteen",
+      "Floor 1 - West Lift Lobby",
+      "Floor 1 - Corridor L1A-L1F",
+      "Floor 2 - West Lift Lobby",
+      "Floor 2 - Corridor K2A-K2F",
+      "Floor 3 - Hall",
+      "Floor 3 - East Lift Lobby",
+      "East Car Park"
+    ],
+    "submit": "Send request",
+    "sending": "Sending...",
+    "sent": "Request sent",
+    "accepted": "Accepted by guard Budi",
+    "onTheWay": "Guard is on the way to you",
+    "reset": "Make a new request",
+    "statusHeading": "Request status"
+  },
+  "sos": {
+    "title": "Emergency SOS",
+    "intro": "For emergencies only. Every guard and the security post are notified at the same time.",
+    "hold": "Hold for 1.5 seconds to send SOS",
+    "holding": "Keep holding...",
+    "triggered": "SOS sent",
+    "triggeredBody": "Your location has been shared. Stay where you are if it is safe to do so.",
+    "cancel": "Cancel (false alarm)",
+    "cancelled": "SOS cancelled",
+    "notified": "Notified:",
+    "recipients": [
+      "Guard Budi - Floor 1",
+      "Guard Agus - Floor 3",
+      "Security Post - Floor 2",
+      "Building Manager",
+      "Emergency contact - Mrs Sari"
+    ]
+  },
+  "navigation": {
+    "title": "Accessible routing",
+    "intro": "Route from the Main Lobby to room L3A without stairs.",
+    "routeHeading": "Main Lobby to L3A",
+    "stepFree": "Step-free",
+    "duration": "About 7 minutes",
+    "warning": "East J-Block lift is out of service",
+    "steps": [
+      "From the Main Lobby, continue straight 20 metres past the Clinic.",
+      "Turn right towards the West Lift Lobby.",
+      "Take the West L-Block lift to Floor 3.",
+      "Leave the lift and turn left into the L3 corridor.",
+      "Room L3A is 15 metres ahead on your right."
+    ]
+  },
+  "facilities": {
+    "title": "Facility status",
+    "intro": "Current status of lifts, ramps, automatic doors and accessible toilets.",
+    "caption": "BINUS Syahdan building facility status",
+    "colFacility": "Facility",
+    "colFloor": "Floor",
+    "colStatus": "Status"
+  },
+  "report": {
+    "title": "Report a barrier",
+    "intro": "Report accessibility barriers so the building manager can fix them.",
+    "whatLabel": "What is broken or blocking the way?",
+    "whatPlaceholder": "For example: the ramp is blocked by motorcycles",
+    "locationLabel": "Location",
+    "zones": [
+      "Ground Floor - Main Lobby",
+      "Ground Floor - Accessible Toilet",
+      "Floor 1 - West Lift Lobby",
+      "Floor 2 - Motorcycle Park Ramp",
+      "Floor 3 - Accessible Toilet",
+      "West Car Park"
+    ],
+    "severityLabel": "Severity",
+    "severities": {
+      "low": "Minor",
+      "medium": "Moderate",
+      "high": "Severe - completely blocked"
+    },
+    "submit": "Send report",
+    "submitted": "Report sent",
+    "submittedBody": "Your report has been passed to the maintenance team. The facility status updates once it has been checked.",
+    "another": "Submit another report"
+  },
+  "profile": {
+    "title": "My profile",
+    "intro": "Choose your needs once and Avia adapts the interface and routing automatically.",
+    "identityHeading": "Identity",
+    "nameLabel": "Name",
+    "phoneLabel": "Phone number",
+    "needsHeading": "Accessibility needs",
+    "needsHint": "Select everything that applies. This is only shared with a guard when you request help.",
+    "save": "Save profile",
+    "privacyHeading": "Privacy",
+    "privacyBody": "Disability data is sensitive personal data. In this demo build nothing is stored on a server."
   },
   "guard": {
     "title": "Guard Queue",

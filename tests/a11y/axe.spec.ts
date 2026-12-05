@@ -7,7 +7,18 @@ import { expect, test } from '@playwright/test';
  * Automated checks catch roughly a third of real accessibility problems, so
  * these run alongside the manual TalkBack and NVDA passes recorded in Task 12.
  */
-const routes = ['', '/guard', '/admin', '/design-system'] as const;
+const routes = [
+  '',
+  '/help',
+  '/sos',
+  '/navigation',
+  '/facilities',
+  '/report',
+  '/profile',
+  '/guard',
+  '/admin',
+  '/design-system',
+] as const;
 const locales = ['id', 'en'] as const;
 
 for (const locale of locales) {

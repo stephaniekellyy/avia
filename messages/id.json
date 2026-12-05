@@ -9,7 +9,7 @@
     "languageLabel": "Bahasa",
     "languageIndonesian": "Bahasa Indonesia",
     "languageEnglish": "English",
-    "taskOnePlaceholder": "Tahap 1: kerangka tampilan. Fungsi akan ditambahkan pada tahap berikutnya."
+    "taskOnePlaceholder": "Versi demo. Data belum tersimpan permanen."
   },
   "nav": {
     "home": "Beranda",
@@ -17,15 +17,166 @@
     "admin": "Admin",
     "designSystem": "Sistem Desain"
   },
-  "home": {
+  "landing": {
+    "title": "Selamat datang di Avia",
+    "intro": "Minta bantuan, cari rute bebas tangga, dan lihat status fasilitas di Gedung BINUS Syahdan.",
+    "carouselLabel": "Banner informasi",
+    "prev": "Banner sebelumnya",
+    "next": "Banner berikutnya",
+    "slideOf": "Banner {current} dari {total}",
+    "slides": [
+      {
+        "title": "Bantuan dalam satu ketukan",
+        "body": "Pilih jenis bantuan, lokasi Anda terkirim otomatis, dan petugas terdekat akan menerima permintaan."
+      },
+      {
+        "title": "Rute bebas tangga",
+        "body": "Avia memilih rute yang memakai lift dan ramp, serta menghindari tangga dan fasilitas yang rusak."
+      },
+      {
+        "title": "Tombol SOS darurat",
+        "body": "Tahan tombol SOS 1,5 detik untuk memanggil seluruh petugas dan pos keamanan sekaligus."
+      }
+    ],
+    "profileHeading": "Profil saya",
+    "profileEdit": "Ubah profil",
+    "featuresHeading": "Fitur",
+    "demoNoteHeading": "Catatan demo",
+    "demoNoteBody": "Ini adalah prototipe. Permintaan bantuan, status fasilitas, dan notifikasi disimulasikan dan tidak dikirim ke petugas sungguhan."
+  },
+  "features": {
+    "help": { "title": "Minta Bantuan", "body": "Kursi roda, tangga, pendampingan, atau medis." },
+    "sos": { "title": "SOS Darurat", "body": "Panggil semua petugas sekaligus." },
+    "navigation": { "title": "Navigasi Aksesibel", "body": "Rute bebas tangga memakai lift dan ramp." },
+    "facilities": { "title": "Status Fasilitas", "body": "Lift, ramp, pintu otomatis, dan toilet." },
+    "report": { "title": "Lapor Kerusakan", "body": "Laporkan hambatan atau fasilitas rusak." },
+    "guard": { "title": "Aplikasi Petugas", "body": "Antrean permintaan untuk satpam." },
+    "admin": { "title": "Dasbor Admin", "body": "Laporan dan pemantauan untuk pengelola gedung." },
+    "designSystem": { "title": "Sistem Desain", "body": "Token warna dan komponen Avia." }
+  },
+  "needs": {
+    "wheelchair": "Pengguna kursi roda",
+    "blind": "Tunanetra",
+    "lowVision": "Penglihatan rendah",
+    "deaf": "Tunarungu",
+    "hardOfHearing": "Kesulitan mendengar",
+    "mobility": "Keterbatasan gerak",
+    "neurodivergent": "Neurodivergen",
+    "temporary": "Disabilitas sementara",
+    "avoidStairs": "Hindari tangga",
+    "quiet": "Butuh jalur tenang"
+  },
+  "help": {
     "title": "Minta bantuan",
-    "intro": "Tekan tombol di bawah untuk meminta bantuan petugas keamanan. Lokasi Anda akan dikirim bersama permintaan.",
-    "requestHelp": "Minta Bantuan",
-    "requestHelpHint": "Pilih jenis bantuan yang Anda butuhkan",
-    "sos": "SOS Darurat",
-    "sosHint": "Tahan selama 1,5 detik untuk memanggil semua petugas",
-    "statusHeading": "Status permintaan",
-    "statusEmpty": "Belum ada permintaan aktif."
+    "intro": "Pilih jenis bantuan yang Anda butuhkan. Lokasi dapat diubah jika tidak sesuai.",
+    "chooseType": "Jenis bantuan",
+    "types": {
+      "wheelchair": "Bantu dorong kursi roda",
+      "stairs": "Bantu naik atau turun tangga",
+      "escort": "Pendampingan atau pemandu",
+      "medical": "Bantuan medis",
+      "other": "Lainnya"
+    },
+    "noteLabel": "Catatan",
+    "notePlaceholder": "Contoh: saya menunggu di depan lift",
+    "locationLabel": "Lokasi",
+    "zones": [
+      "Lantai Dasar - Lobi Utama",
+      "Lantai Dasar - Poliklinik",
+      "Lantai Dasar - Kantin",
+      "Lantai 1 - Lobi Lift Barat",
+      "Lantai 1 - Koridor L1A-L1F",
+      "Lantai 2 - Lobi Lift Barat",
+      "Lantai 2 - Koridor K2A-K2F",
+      "Lantai 3 - Hall",
+      "Lantai 3 - Lobi Lift Timur",
+      "Parkir Timur"
+    ],
+    "submit": "Kirim permintaan",
+    "sending": "Mengirim...",
+    "sent": "Permintaan terkirim",
+    "accepted": "Diterima petugas Budi",
+    "onTheWay": "Petugas menuju lokasi Anda",
+    "reset": "Buat permintaan baru",
+    "statusHeading": "Status permintaan"
+  },
+  "sos": {
+    "title": "SOS darurat",
+    "intro": "Gunakan hanya untuk keadaan darurat. Semua petugas dan pos keamanan akan diberi tahu sekaligus.",
+    "hold": "Tahan 1,5 detik untuk mengirim SOS",
+    "holding": "Terus tahan...",
+    "triggered": "SOS terkirim",
+    "triggeredBody": "Lokasi Anda telah dibagikan. Tetap di tempat jika aman.",
+    "cancel": "Batalkan (alarm palsu)",
+    "cancelled": "SOS dibatalkan",
+    "notified": "Diberi tahu:",
+    "recipients": [
+      "Satpam Budi - Lantai 1",
+      "Satpam Agus - Lantai 3",
+      "Pos Keamanan - Lantai 2",
+      "Pengelola Gedung",
+      "Kontak darurat - Ibu Sari"
+    ]
+  },
+  "navigation": {
+    "title": "Navigasi aksesibel",
+    "intro": "Rute dari Lobi Utama ke ruang L3A tanpa tangga.",
+    "routeHeading": "Lobi Utama ke L3A",
+    "stepFree": "Bebas tangga",
+    "duration": "Perkiraan 7 menit",
+    "warning": "Lift J-Block Timur rusak",
+    "steps": [
+      "Dari Lobi Utama, maju lurus 20 meter melewati Poliklinik.",
+      "Belok kanan menuju Lobi Lift Barat.",
+      "Gunakan Lift L-Block Barat ke Lantai 3.",
+      "Keluar lift, belok kiri ke koridor L3.",
+      "Ruang L3A berada 15 meter di sebelah kanan."
+    ]
+  },
+  "facilities": {
+    "title": "Status fasilitas",
+    "intro": "Status terkini lift, ramp, pintu otomatis, dan toilet aksesibel.",
+    "caption": "Status fasilitas Gedung BINUS Syahdan",
+    "colFacility": "Fasilitas",
+    "colFloor": "Lantai",
+    "colStatus": "Status"
+  },
+  "report": {
+    "title": "Lapor kerusakan",
+    "intro": "Laporkan hambatan aksesibilitas agar dapat diperbaiki pengelola gedung.",
+    "whatLabel": "Apa yang rusak atau menghalangi?",
+    "whatPlaceholder": "Contoh: ramp terhalang sepeda motor",
+    "locationLabel": "Lokasi",
+    "zones": [
+      "Lantai Dasar - Lobi Utama",
+      "Lantai Dasar - Toilet Aksesibel",
+      "Lantai 1 - Lobi Lift Barat",
+      "Lantai 2 - Ramp Parkir Motor",
+      "Lantai 3 - Toilet Aksesibel",
+      "Parkir Barat"
+    ],
+    "severityLabel": "Tingkat keparahan",
+    "severities": {
+      "low": "Ringan",
+      "medium": "Sedang",
+      "high": "Berat - menghalangi total"
+    },
+    "submit": "Kirim laporan",
+    "submitted": "Laporan terkirim",
+    "submittedBody": "Laporan Anda diteruskan ke tim pemeliharaan. Status fasilitas akan diperbarui setelah diperiksa.",
+    "another": "Buat laporan lain"
+  },
+  "profile": {
+    "title": "Profil saya",
+    "intro": "Pilih kebutuhan Anda sekali, lalu Avia menyesuaikan tampilan dan rute secara otomatis.",
+    "identityHeading": "Identitas",
+    "nameLabel": "Nama",
+    "phoneLabel": "Nomor telepon",
+    "needsHeading": "Kebutuhan aksesibilitas",
+    "needsHint": "Pilih semua yang sesuai. Informasi ini hanya dibagikan kepada petugas saat Anda meminta bantuan.",
+    "save": "Simpan profil",
+    "privacyHeading": "Privasi",
+    "privacyBody": "Data disabilitas termasuk data pribadi sensitif. Pada versi demo ini data tidak disimpan di server."
   },
   "guard": {
     "title": "Antrean Petugas",

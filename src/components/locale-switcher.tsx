@@ -22,8 +22,10 @@ export function LocaleSwitcher() {
   };
 
   return (
-    <div className="flex items-center gap-2">
-      <label htmlFor="locale-switcher" className="text-sm font-medium">
+    <div className="flex shrink-0 items-center gap-2">
+      {/* The label stays in the accessibility tree at every breakpoint; only
+          its visual presentation collapses on narrow screens. */}
+      <label htmlFor="locale-switcher" className="text-sm font-medium max-sm:sr-only">
         {t('languageLabel')}
       </label>
       <select

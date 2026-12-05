@@ -61,15 +61,26 @@ export default async function DesignSystemPage({
               {rows.map((row) => (
                 <tr key={row.name}>
                   <th scope="row" className="border-b border-border px-4 py-3 font-normal">
+                    {/*
+                      A non-text swatch on purpose. Rendering sample text in
+                      these colours would make small body text out of pairs
+                      that are only ever used for borders, icons and focus
+                      rings, which axe correctly reports as a 1.4.3 failure.
+                      The swatch is decorative: the measured ratio in the next
+                      column carries the information.
+                    */}
                     <span
-                      className="mr-2 inline-block rounded px-2 py-0.5"
+                      aria-hidden="true"
+                      className="mr-2 inline-flex h-5 w-8 shrink-0 items-center justify-center rounded align-middle"
                       style={{
-                        color: palette[row.foreground],
                         backgroundColor: palette[row.background],
                         border: `1px solid ${palette.border}`,
                       }}
                     >
-                      Aa
+                      <span
+                        className="block h-2.5 w-5 rounded-sm"
+                        style={{ backgroundColor: palette[row.foreground] }}
+                      />
                     </span>
                     {row.name}
                   </th>

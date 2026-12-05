@@ -6,6 +6,9 @@ import { Link, usePathname } from '@/i18n/routing';
 import { LocaleSwitcher } from './locale-switcher';
 import { cn } from '@/lib/cn';
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), select, input:not([type="hidden"]), textarea, [tabindex]:not([tabindex="-1"])';
+
 interface NavItem {
   href: string;
   labelKey: 'home' | 'guard' | 'admin' | 'designSystem';
@@ -41,7 +44,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     if (!menuOpen) return;
 
     const panel = panelRef.current;
-    panel?.querySelector<HTMLElement>('a, button')?.focus();
+    if (!panel) return;
+
+    const getFocusable = () =>
+      Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+        (element) => element.offsetParent !== null,
+      );
+
+    getFocusable()[0]?.focus();
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
@@ -51,11 +61,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      if (event.key !== 'Tab' || !panel) return;
+      if (event.key !== 'Tab') return;
 
-      const focusable = Array.from(
-        panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), select'),
-      );
+      const focusable = getFocusable();
       if (focusable.length === 0) return;
 
       const first = focusable[0];
@@ -124,13 +132,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
             <Link href="/" className="target flex flex-col justify-center px-1">
               <span className="text-xl font-bold text-blue-700">{t('name')}</span>
-              <span className="text-xs text-blue-900">{t('tagline')}</span>
+              {/* Decorative on narrow screens, where horizontal space is
+                  needed for the language control. */}
+              <span className="hidden text-xs text-blue-900 sm:block">{t('tagline')}</span>
             </Link>
           </div>
 
-          <div className="hidden sm:block">
-            <LocaleSwitcher />
-          </div>
+          {/*
+            Exactly one LocaleSwitcher in the tree. A second copy inside the
+            drawer duplicated id="locale-switcher" between the sm and lg
+            breakpoints, and left the control unreachable on phones.
+          */}
+          <LocaleSwitcher />
         </div>
 
         {menuOpen && (
@@ -140,9 +153,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="border-t border-border px-4 py-3 lg:hidden"
           >
             <nav aria-label={t('mainNavigation')}>{navLinks}</nav>
-            <div className="mt-3 sm:hidden">
-              <LocaleSwitcher />
-            </div>
           </div>
         )}
       </header>
