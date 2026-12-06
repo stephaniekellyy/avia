@@ -148,3 +148,5 @@ Disability/
 Storage adapter and JSON schemas, authentication and the six roles, consent and audit logging (Task 2) · zone registry, floor plans and QR/NFC points (Task 3) · location resolver and the help request flow (Task 4) · QR no-app request page (Task 5) · guard queue and live status (Task 6) · assignment, escalation and notification fanout (Task 7) · control-room console (Task 8) · SOS (Task 9) · dashboard analytics (Task 10) · demo seeder (Task 11) · Vercel deployment and the accessibility review (Task 12).
 
 The shadcn/ui component library is configured per task but currently only the primitives the shell needs (`button`, `card`, `status-badge`, `live-region`) are implemented; the remaining Radix-backed components are added as the tasks that need them arrive, to avoid unused code.
+# avisa
+# avisa
