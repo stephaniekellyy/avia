@@ -1,29 +1,26 @@
 {
-  "comment": "Physical QR / NFC plates. Each plate carries a token; scanning it resolves to a zone with high confidence because the plate is bolted to that spot. Tokens are rotatable: change the token value and old printed plates stop working.",
+  "comment": "Physical QR / NFC plates. Each plate carries a token; scanning it resolves to a zone with high confidence because the plate is fixed to that spot. Rotating a token invalidates the old plate.",
   "points": [
-    { "token": "qr-ld-gardu-barat", "zoneId": "ld-gardu-barat", "kind": "both", "labelId": "Gardu Satpam Barat (gerbang)", "labelEn": "West Guard Post (gate)" },
-    { "token": "qr-ld-gardu-timur", "zoneId": "ld-gardu-timur", "kind": "both", "labelId": "Gardu Satpam Timur (gerbang)", "labelEn": "East Guard Post (gate)" },
+    { "token": "qr-ld-pos-barat", "zoneId": "ld-pos-barat", "kind": "both", "labelId": "Pos Satpam Gerbang Barat", "labelEn": "West Gate Guard Post" },
+    { "token": "qr-ld-pos-timur", "zoneId": "ld-pos-timur", "kind": "both", "labelId": "Pos Satpam Gerbang Timur", "labelEn": "East Gate Guard Post" },
     { "token": "qr-ld-poliklinik", "zoneId": "ld-poliklinik", "kind": "qr", "labelId": "Pintu Poliklinik", "labelEn": "Clinic Entrance" },
     { "token": "qr-ld-toilet", "zoneId": "ld-toilet", "kind": "both", "labelId": "Toilet Aksesibel Lantai Dasar", "labelEn": "Ground Floor Accessible Toilet" },
     { "token": "qr-ld-kantin", "zoneId": "ld-kantin", "kind": "qr", "labelId": "Pintu Masuk Kantin", "labelEn": "Canteen Entrance" },
     { "token": "qr-ld-plaza", "zoneId": "ld-plaza", "kind": "qr", "labelId": "Plaza (tiang tengah)", "labelEn": "Plaza (central pillar)" },
     { "token": "qr-ld-tk-barat", "zoneId": "ld-titik-kumpul-barat", "kind": "qr", "labelId": "Titik Kumpul Barat", "labelEn": "West Assembly Point" },
     { "token": "qr-ld-tk-timur", "zoneId": "ld-titik-kumpul-timur", "kind": "qr", "labelId": "Titik Kumpul Timur", "labelEn": "East Assembly Point" },
-    { "token": "qr-ld-parkir-timur", "zoneId": "ld-parkir-timur", "kind": "qr", "labelId": "Parkir Timur (dekat pos)", "labelEn": "East Car Park (near post)" },
+    { "token": "qr-ld-parkir-timur", "zoneId": "ld-parkir-timur", "kind": "qr", "labelId": "Parkir Timur", "labelEn": "East Car Park" },
     { "token": "qr-ld-parkir-barat", "zoneId": "ld-parkir-barat", "kind": "qr", "labelId": "Parkir Barat", "labelEn": "West Car Park" },
-
-    { "token": "qr-l1-lift-barat", "zoneId": "l1-lift-west", "kind": "both", "labelId": "Lobi Lift Barat Lantai 1", "labelEn": "Floor 1 West Lift Lobby" },
-    { "token": "qr-l1-lift-timur", "zoneId": "l1-lift-east", "kind": "both", "labelId": "Lobi Lift Timur Lantai 1", "labelEn": "Floor 1 East Lift Lobby" },
-    { "token": "qr-l1-koridor", "zoneId": "l1-koridor", "kind": "qr", "labelId": "Koridor L1 (tengah)", "labelEn": "L1 Corridor (midpoint)" },
+    { "token": "qr-l1-lift-barat", "zoneId": "l1-lift-barat", "kind": "both", "labelId": "Lift Barat Lantai 1", "labelEn": "Floor 1 West Lift" },
+    { "token": "qr-l1-lift-timur", "zoneId": "l1-lift-timur", "kind": "both", "labelId": "Lift Timur Lantai 1", "labelEn": "Floor 1 East Lift" },
+    { "token": "qr-l1-l1c", "zoneId": "l1c", "kind": "qr", "labelId": "Pintu Ruang L1C", "labelEn": "Room L1C Door" },
     { "token": "qr-l1-tangga-barat", "zoneId": "l1-tangga-barat", "kind": "both", "labelId": "Tangga Barat Lantai 1", "labelEn": "Floor 1 West Stairs" },
-
-    { "token": "qr-l2-lift-barat", "zoneId": "l2-lift-west", "kind": "both", "labelId": "Lobi Lift Barat Lantai 2", "labelEn": "Floor 2 West Lift Lobby" },
-    { "token": "qr-l2-lift-timur", "zoneId": "l2-lift-east", "kind": "both", "labelId": "Lobi Lift Timur Lantai 2", "labelEn": "Floor 2 East Lift Lobby" },
+    { "token": "qr-l2-lift-barat", "zoneId": "l2-lift-barat", "kind": "both", "labelId": "Lift Barat Lantai 2", "labelEn": "Floor 2 West Lift" },
+    { "token": "qr-l2-lift-timur", "zoneId": "l2-lift-timur", "kind": "both", "labelId": "Lift Timur Lantai 2", "labelEn": "Floor 2 East Lift" },
     { "token": "qr-l2-security", "zoneId": "l2-security", "kind": "qr", "labelId": "Pos Keamanan Lantai 2", "labelEn": "Floor 2 Security Post" },
-    { "token": "qr-l2-koridor", "zoneId": "l2-koridor", "kind": "qr", "labelId": "Koridor L2 (tengah)", "labelEn": "L2 Corridor (midpoint)" },
-
-    { "token": "qr-l3-lift-barat", "zoneId": "l3-lift-west", "kind": "both", "labelId": "Lobi Lift Barat Lantai 3", "labelEn": "Floor 3 West Lift Lobby" },
-    { "token": "qr-l3-lift-timur", "zoneId": "l3-lift-east", "kind": "both", "labelId": "Lobi Lift Timur Lantai 3", "labelEn": "Floor 3 East Lift Lobby" },
+    { "token": "qr-l2-l2c", "zoneId": "l2c", "kind": "qr", "labelId": "Pintu Ruang L2C", "labelEn": "Room L2C Door" },
+    { "token": "qr-l3-lift-barat", "zoneId": "l3-lift-barat", "kind": "both", "labelId": "Lift Barat Lantai 3", "labelEn": "Floor 3 West Lift" },
+    { "token": "qr-l3-lift-timur", "zoneId": "l3-lift-timur", "kind": "both", "labelId": "Lift Timur Lantai 3", "labelEn": "Floor 3 East Lift" },
     { "token": "qr-l3-hall", "zoneId": "l3-hall", "kind": "qr", "labelId": "Hall Lantai 3", "labelEn": "Floor 3 Hall" },
     { "token": "qr-l3-toilet", "zoneId": "l3-toilet", "kind": "both", "labelId": "Toilet Aksesibel Lantai 3", "labelEn": "Floor 3 Accessible Toilet" }
   ]

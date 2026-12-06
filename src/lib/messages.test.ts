@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import id from '../../messages/id.json';
 import en from '../../messages/en.json';
 import { helpTypes, requestStatuses } from './requests';
@@ -58,7 +58,6 @@ describe('message coverage', () => {
           'guard',
           'admin',
           'adminZones',
-          'designSystem',
         ];
         for (const key of keys) {
           expect(lookup(messages, `nav.${key}`), key).toBeTypeOf('string');

@@ -1,15 +1,8 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * Avia design tokens.
- *
- * Blue + white palette, WCAG 2.2 AA. Every foreground/background pairing used
- * in the UI is asserted in src/lib/contrast.test.ts, so changing a hex value
- * here will fail the test suite if it drops below the required ratio.
- *
- * A blue/white system still needs non-blue alert colours: SOS must never be
- * blue, so `danger`, `warning` and `success` are deliberately outside the
- * blue ramp.
+ * Avia design tokens, matching src/lib/tokens.ts. Contrast for every pairing
+ * the UI uses is asserted in src/lib/contrast.test.ts.
  */
 const config: Config = {
   content: ['./src/**/*.{ts,tsx,mdx}'],
@@ -17,36 +10,34 @@ const config: Config = {
     extend: {
       colors: {
         blue: {
-          50: 'var(--avia-blue-50)',
-          500: 'var(--avia-blue-500)',
-          700: 'var(--avia-blue-700)',
-          900: 'var(--avia-blue-900)',
+          50: '#EFF6FF',
+          100: '#DBEAFE',
+          200: '#BFDBFE',
+          300: '#93C5FD',
+          500: '#3B82F6',
+          600: '#2563EB',
+          700: '#1D4ED8',
+          800: '#1E3A8A',
+          900: '#12306B',
+          950: '#0B1F4B',
         },
-        danger: 'var(--avia-danger)',
-        warning: 'var(--avia-warning)',
-        success: 'var(--avia-success)',
-        surface: 'var(--avia-surface)',
-        border: 'var(--avia-border)',
+        ink: '#0F172A',
+        muted: '#475569',
+        line: '#E2E8F0',
+        border: '#64748B',
+        page: '#F4F7FC',
+        side: '#7C93C9',
+        amber: '#F59E0B',
+        danger: { DEFAULT: '#DC2626', 700: '#B91C1C', 50: '#FEF2F2' },
+        success: { DEFAULT: '#15803D', 50: '#F0FDF4' },
+        warning: { DEFAULT: '#B45309', 50: '#FFFBEB' },
       },
-      spacing: {
-        // Minimum accessible touch targets (WCAG 2.2 Target Size).
-        target: '2.75rem', // 44px - default minimum
-        'target-lg': '3rem', // 48px - help / SOS class actions
-      },
-      minWidth: {
-        target: '2.75rem',
-        'target-lg': '3rem',
-      },
-      minHeight: {
-        target: '2.75rem',
-        'target-lg': '3rem',
-      },
+      minWidth: { target: '2.75rem', 'target-lg': '3rem' },
+      minHeight: { target: '2.75rem', 'target-lg': '3rem' },
       fontFamily: {
-        sans: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['Inter', 'Segoe UI', 'Roboto', 'system-ui', '-apple-system', 'sans-serif'],
       },
-      borderRadius: {
-        card: '0.75rem',
-      },
+      borderRadius: { card: '1rem' },
     },
   },
   plugins: [],

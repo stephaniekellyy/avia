@@ -1,28 +1,22 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Icon, type IconName } from '@/components/icons';
 import { StatusBadge, type StatusTone } from '@/components/ui/status-badge';
-import { TableScroll } from '@/components/ui/table-scroll';
+import { facilities, type FacilityStatus } from '@/lib/facilities';
 
-/**
- * Facility status, demo version. Static data; admin-driven status and the
- * routing integration arrive in Phase 2.
- */
-const facilities: Array<{ name: string; floor: string; status: 'operational' | 'degraded' | 'outOfService' }> = [
-  { name: 'Lift L-Block Barat', floor: 'LD - L3', status: 'operational' },
-  { name: 'Lift J-Block Timur', floor: 'LD - L3', status: 'outOfService' },
-  { name: 'Lift Gedung R', floor: 'LD - L3', status: 'operational' },
-  { name: 'Ramp Parkir Motor L1', floor: 'L1', status: 'operational' },
-  { name: 'Ramp Parkir Motor L2', floor: 'L2', status: 'degraded' },
-  { name: 'Toilet Aksesibel', floor: 'LD (Barat Laut)', status: 'operational' },
-  { name: 'Toilet Aksesibel', floor: 'L3 (Barat Laut)', status: 'outOfService' },
-  { name: 'Pintu Otomatis Lobi Utama', floor: 'LD', status: 'operational' },
-];
-
-const tones: Record<string, StatusTone> = {
+const statusTone: Record<FacilityStatus, StatusTone> = {
   operational: 'success',
   degraded: 'warning',
   outOfService: 'danger',
 };
 
+const kindIcon: Record<string, IconName> = {
+  lift: 'lift',
+  ramp: 'walk',
+  toilet: 'wheel',
+  door: 'home',
+};
+
+/** Facility status, grouped so the broken items come first. */
 export default async function FacilitiesPage({
   params,
 }: {
@@ -31,49 +25,51 @@ export default async function FacilitiesPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('facilities');
-  const tStatus = await getTranslations('status');
+
+  const order: FacilityStatus[] = ['outOfService', 'degraded', 'operational'];
+  const sorted = [...facilities].sort(
+    (a, b) => order.indexOf(a.status) - order.indexOf(b.status),
+  );
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-3xl space-y-4">
       <div>
-        <h1 className="text-3xl font-bold">{t('title')}</h1>
-        <p className="mt-2 max-w-prose text-base">{t('intro')}</p>
+        <h1 className="text-2xl font-extrabold text-blue-950 sm:text-3xl">{t('title')}</h1>
+        <p className="mt-1 max-w-prose text-sm text-muted sm:text-base">{t('intro')}</p>
       </div>
 
-      <TableScroll label={t('caption')}>
-        <table className="w-full border-collapse text-left text-base">
-          <caption className="px-4 py-3 text-left text-sm">{t('caption')}</caption>
-          <thead className="bg-blue-50">
-            <tr>
-              <th scope="col" className="border-b border-border px-4 py-3 font-semibold">
-                {t('colFacility')}
-              </th>
-              <th scope="col" className="border-b border-border px-4 py-3 font-semibold">
-                {t('colFloor')}
-              </th>
-              <th scope="col" className="border-b border-border px-4 py-3 font-semibold">
-                {t('colStatus')}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {facilities.map((facility) => (
-              <tr key={`${facility.name}-${facility.floor}`}>
-                <th scope="row" className="border-b border-border px-4 py-3 font-normal">
-                  {facility.name}
-                </th>
-                <td className="border-b border-border px-4 py-3">{facility.floor}</td>
-                <td className="border-b border-border px-4 py-3">
-                  <StatusBadge
-                    tone={tones[facility.status]}
-                    label={tStatus(facility.status)}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </TableScroll>
+      <ul className="space-y-2">
+        {sorted.map((facility) => (
+          <li
+            key={facility.id}
+            className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-white p-3.5"
+          >
+            <span
+              className={
+                facility.status === 'outOfService'
+                  ? 'grid size-11 shrink-0 place-items-center rounded-xl bg-danger-50 text-danger-700'
+                  : 'grid size-11 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700'
+              }
+            >
+              <Icon name={kindIcon[facility.kind]} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-bold text-blue-950">
+                {locale === 'en' ? facility.nameEn : facility.nameId}
+              </span>
+              <span className="block text-xs text-muted">
+                {locale === 'en' ? facility.whereEn : facility.whereId}
+              </span>
+            </span>
+            <StatusBadge tone={statusTone[facility.status]} label={t(`status.${facility.status}`)} />
+          </li>
+        ))}
+      </ul>
+
+      <p className="flex gap-2 rounded-2xl border border-blue-200 bg-blue-50 p-3.5 text-sm text-blue-800">
+        <Icon name="bulb" className="mt-0.5 size-5" />
+        {t('routingNote')}
+      </p>
     </div>
   );
 }

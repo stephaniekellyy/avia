@@ -1,18 +1,24 @@
 'use client';
 
 import * as React from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardBody, CardTitle } from '@/components/ui/card';
+import { Icon, type IconName } from '@/components/icons';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { cn } from '@/lib/cn';
 
 /**
- * Help request form. Submits to a server action, which persists the request
- * and assigns a guard, so this is no longer a simulation.
- *
- * Client-side only for the selected-type highlight; the form itself is a
- * plain POST and works without JavaScript.
+ * Help request form, styled as the preview's large option cards. Submits to a
+ * server action which persists the request and assigns a guard. The
+ * selected-type highlight is the only client state; the form is a plain POST
+ * and works without JavaScript.
  */
+const typeIcon: Record<string, IconName> = {
+  wheelchair: 'wheel',
+  stairs: 'stairs',
+  escort: 'walk',
+  medical: 'med',
+  other: 'dots',
+};
+
 export interface HelpRequestFormProps {
   action: (formData: FormData) => void;
   locale: string;
@@ -28,6 +34,7 @@ export interface HelpRequestFormProps {
   labels: {
     chooseType: string;
     types: Record<string, string>;
+    hints: Record<string, string>;
     noteLabel: string;
     notePlaceholder: string;
     nameLabel: string;
@@ -56,99 +63,115 @@ export function HelpRequestForm({
   const [selected, setSelected] = React.useState<string>(typeKeys[0]);
 
   return (
-    <form action={action} className="space-y-6">
+    <form action={action} className="space-y-5">
       <input type="hidden" name="locale" value={locale} />
 
-      {/* Location first, with its confidence visible. The resolver can be
-          wrong, and hiding that would send a guard to the wrong floor. */}
-      <Card>
-        <CardTitle as="h2">{labels.locationLabel}</CardTitle>
-        <CardBody>
-          {resolved.detected ? (
-            <>
-              <p className="text-lg font-semibold">{resolved.detected}</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <StatusBadge
-                  tone={resolved.confidence >= 0.9 ? 'success' : 'info'}
-                  label={`${labels.detectedLabel}: ${resolved.sourceLabel}`}
+      <fieldset>
+        <legend className="text-base font-bold text-blue-950">{labels.chooseType}</legend>
+
+        <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {typeKeys.map((key) => {
+            const active = selected === key;
+            return (
+              <label
+                key={key}
+                className={cn(
+                  'relative flex cursor-pointer flex-col items-start gap-1.5 rounded-2xl border-2 p-3.5',
+                  active ? 'border-blue-600 bg-blue-50' : 'border-line bg-white hover:bg-blue-50',
+                )}
+              >
+                <input
+                  type="radio"
+                  name="type"
+                  value={key}
+                  checked={active}
+                  onChange={() => setSelected(key)}
+                  className="sr-only"
                 />
-                <StatusBadge
-                  tone="info"
-                  label={`${labels.confidenceLabel} ${Math.round(resolved.confidence * 100)}%`}
-                />
-                {resolved.simulated && <StatusBadge tone="warning" label={labels.simulated} />}
-              </div>
-            </>
-          ) : (
-            <>
-              <StatusBadge tone="warning" label={labels.unknownLocation} />
-              <p className="mt-2 text-sm">{labels.unknownHint}</p>
-            </>
-          )}
-
-          <div className="mt-4">
-            <label htmlFor="zoneId" className="block font-semibold">
-              {labels.overrideHint}
-            </label>
-            <select
-              id="zoneId"
-              name="zoneId"
-              defaultValue={defaultZoneId ?? zones[0]?.id ?? ''}
-              className="target mt-1 w-full rounded-card border border-border bg-white px-3 py-2 text-base"
-            >
-              {zones.map((zone) => (
-                <option key={zone.id} value={zone.id}>
-                  {zone.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        </CardBody>
-      </Card>
-
-      <fieldset className="rounded-card border border-border bg-blue-50 p-4">
-        <legend className="px-1 text-lg font-semibold">{labels.chooseType}</legend>
-
-        <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          {typeKeys.map((key) => (
-            <label
-              key={key}
-              className={cn(
-                'target flex cursor-pointer items-center gap-3 rounded-card border border-border px-3 py-2',
-                selected === key ? 'bg-blue-700 font-semibold text-white' : 'bg-white',
-              )}
-            >
-              <input
-                type="radio"
-                name="type"
-                value={key}
-                checked={selected === key}
-                onChange={() => setSelected(key)}
-                className="size-5"
-              />
-              {labels.types[key]}
-            </label>
-          ))}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'grid size-10 place-items-center rounded-xl',
+                    active ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-700',
+                  )}
+                >
+                  <Icon name={typeIcon[key] ?? 'dots'} />
+                </span>
+                <span className="text-sm font-bold text-blue-950">{labels.types[key]}</span>
+                <span className="text-xs text-muted">{labels.hints[key]}</span>
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-2.5 top-2.5 grid size-5 place-items-center rounded-full bg-blue-600 text-white"
+                  >
+                    <Icon name="check" className="size-3" strokeWidth={3} />
+                  </span>
+                )}
+              </label>
+            );
+          })}
         </div>
       </fieldset>
 
-      {/* A QR visitor has no account, so the guard needs a name to call out. */}
+      {/* Location, with its confidence visible: the resolver can be wrong,
+          and hiding that would send a guard to the wrong floor. */}
+      <section aria-labelledby="loc-heading" className="rounded-2xl border border-line bg-white p-4">
+        <h2 id="loc-heading" className="text-base font-bold text-blue-950">
+          {labels.locationLabel}
+        </h2>
+
+        <div className="mt-2 flex flex-wrap items-center gap-3 rounded-xl bg-blue-50 p-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-blue-700">
+            <Icon name="pin" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-blue-950">
+              {resolved.detected ?? labels.unknownLocation}
+            </p>
+            <p className="text-xs text-muted">
+              {resolved.detected
+                ? `${labels.detectedLabel}: ${resolved.sourceLabel} - ${labels.confidenceLabel} ${Math.round(resolved.confidence * 100)}%`
+                : labels.unknownHint}
+            </p>
+          </div>
+          {resolved.simulated && <StatusBadge tone="warning" label={labels.simulated} className="ml-auto" />}
+        </div>
+
+        <div className="mt-3">
+          <label htmlFor="zoneId" className="block text-sm font-semibold">
+            {labels.overrideHint}
+          </label>
+          <select
+            id="zoneId"
+            name="zoneId"
+            defaultValue={defaultZoneId ?? zones[0]?.id ?? ''}
+            className="target mt-1 w-full rounded-xl border border-border bg-white px-3 py-2 text-sm"
+          >
+            {zones.map((zone) => (
+              <option key={zone.id} value={zone.id}>
+                {zone.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </section>
+
       {!signedIn && (
         <div>
-          <label htmlFor="name" className="block font-semibold">
+          <label htmlFor="name" className="block text-sm font-semibold">
             {labels.nameLabel}
           </label>
           <input
             id="name"
             name="name"
             placeholder={labels.namePlaceholder}
-            className="target mt-1 w-full rounded-card border border-border bg-white px-3 py-2 text-base sm:max-w-sm"
+            className="target mt-1 w-full rounded-xl border border-border bg-white px-3 py-2 text-sm sm:max-w-sm"
           />
         </div>
       )}
 
       <div>
-        <label htmlFor="note" className="block font-semibold">
+        <label htmlFor="note" className="block text-sm font-semibold">
           {labels.noteLabel}
         </label>
         <textarea
@@ -157,13 +180,17 @@ export function HelpRequestForm({
           placeholder={labels.notePlaceholder}
           rows={3}
           maxLength={500}
-          className="mt-1 w-full rounded-card border border-border bg-white px-3 py-2 text-base sm:max-w-lg"
+          className="mt-1 w-full rounded-xl border border-border bg-white px-3 py-2 text-sm sm:max-w-lg"
         />
       </div>
 
-      <Button type="submit" size="large" className="w-full sm:w-auto">
+      <button
+        type="submit"
+        className="target-lg flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-700 px-6 text-base font-bold text-white hover:bg-blue-800 sm:w-auto"
+      >
         {labels.submit}
-      </Button>
+        <Icon name="chev" />
+      </button>
     </form>
   );
 }

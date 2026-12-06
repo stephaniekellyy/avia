@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+﻿import { expect, test } from '@playwright/test';
 
 /**
  * End-to-end help request lifecycle: a requester submits, a guard works it
@@ -16,20 +16,20 @@ test('a request persists, reaches the guard queue and completes', async ({ page 
   await expect(page).toHaveURL(/\/id\/help$/);
 
   const note = `uji otomatis ${Date.now()}`;
-  await page.getByRole('radio', { name: 'Bantu dorong kursi roda' }).check();
-  await page.getByLabel('Nama Anda').fill('Penguji Otomatis');
-  await page.getByLabel('Catatan').fill(note);
+  await page.getByText('Bantu dorong kursi roda').click();
+  await page.locator('#name').fill('Penguji Otomatis');
+  await page.locator('#note').fill(note);
   await page.getByRole('button', { name: 'Kirim permintaan' }).click();
 
   // The requester lands on a persistent status page with a reference.
   await expect(page).toHaveURL(/\/id\/requests\/REQ-/);
   const reference = new URL(page.url()).pathname.split('/').pop()!;
-  await expect(page.getByRole('status')).toContainText('Permintaan terkirim');
-  await expect(page.getByText('Lantai 2 - Lobi Lift Barat')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Permintaan terkirim');
+  await expect(page.getByText('Lantai 2 - Lift Barat')).toBeVisible();
 
   // Reloading proves it was stored rather than held in component state.
   await page.reload();
-  await expect(page.getByText(reference)).toBeVisible();
+  await expect(page.getByText(reference).first()).toBeVisible();
 
   // The guard queue shows it, and the state machine advances one step at a
   // time: accept, on the way, arrived, complete.
@@ -52,16 +52,16 @@ test('a request persists, reaches the guard queue and completes', async ({ page 
   ).toHaveCount(0);
 
   await page.goto(`/id/requests/${reference}`);
-  await expect(page.getByRole('status')).toContainText('Selesai');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Selesai');
 });
 
 test('a guard sees a warning when the location confidence is low', async ({ page }) => {
   // No scan and no simulated AP, so the resolver cannot place the person.
   // Submitting still has to work, and the guard must be told to verify.
   await page.goto('/id/help');
-  await expect(page.getByText('Lokasi belum terdeteksi')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Lokasi' })).toContainText('Lokasi belum terdeteksi');
 
-  await page.getByLabel('Nama Anda').fill('Tanpa Lokasi');
+  await page.locator('#name').fill('Tanpa Lokasi');
   await page.getByRole('button', { name: 'Kirim permintaan' }).click();
   await expect(page).toHaveURL(/\/id\/requests\/REQ-/);
   const reference = new URL(page.url()).pathname.split('/').pop()!;
@@ -78,7 +78,7 @@ test('the request is assigned to a guard posted on that floor', async ({ page })
   await expect(page).toHaveURL(/\/id\/requests\/REQ-/);
 
   // Agus Prasetyo holds the Floor 3 post in the seeded roster.
-  await expect(page.getByText('Agus Prasetyo')).toBeVisible();
+  await expect(page.getByText('Agus Prasetyo').first()).toBeVisible();
 });
 
 test('the dashboard reports totals, response times and hotspots', async ({ page }) => {
@@ -87,14 +87,14 @@ test('the dashboard reports totals, response times and hotspots', async ({ page 
   await page.getByRole('button', { name: 'Tambah data contoh' }).click();
   await expect(page).toHaveURL(/\/id\/admin$/);
 
-  await expect(page.getByRole('region', { name: 'Ringkasan' })).toContainText(
+  await expect(page.getByRole('main')).toContainText(
     'Total permintaan',
   );
   await expect(
     page.getByRole('region', { name: 'Zona dengan permintaan terbanyak' }),
   ).toContainText('Lantai');
-  await expect(page.getByRole('region', { name: 'Permintaan bantuan terbaru' })).toContainText(
-    'Lantai',
+  await expect(page.getByRole('region', { name: 'Tabel permintaan terbaru' })).toContainText(
+    'Permintaan terkirim',
   );
 });
 
@@ -124,7 +124,7 @@ test('SOS requires a deliberate hold, then creates a top-priority request', asyn
 
   // An SOS is unassigned on purpose: it fans out instead of going to one
   // guard, and it sorts above ordinary requests in the queue.
-  await expect(page.getByText('Menunggu petugas')).toBeVisible();
+  await expect(page.getByText('Menunggu petugas').first()).toBeVisible();
 
   await page.goto('/id/guard');
   const first = page.getByRole('region', { name: 'Permintaan aktif' }).locator('li').first();

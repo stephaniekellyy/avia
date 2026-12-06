@@ -33,15 +33,38 @@ export interface Floor {
 export interface Zone {
   id: string;
   floor: string;
+  /** Short name as printed on the blueprint, e.g. "L1C", "M1B", "GAL". */
   code: string;
+  /** Text drawn inside the room on the map; "\n" separates lines. */
+  label: string;
   nameId: string;
   nameEn: string;
   type: ZoneType;
+  /** Position in the blueprint's own 940x700 space. */
   x: number;
   y: number;
   w: number;
   h: number;
+  icon?: 'lift' | 'stairs';
+  variant?: 'motor' | 'area' | 'plaza' | 'landscape';
+  vertical?: boolean;
 }
+
+/** Non-interactive drawing on a floor plan: titles, stair treads, plazas. */
+export interface Decor {
+  floor: string;
+  kind: 'steps' | 'title' | 'box';
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  text?: string;
+  tone?: 'plaza' | 'assembly';
+}
+
+/** The blueprints' coordinate space. */
+export const PLAN_WIDTH = 940;
+export const PLAN_HEIGHT = 700;
 
 export interface LocationPoint {
   token: string;
@@ -61,6 +84,16 @@ export interface ApEntry {
 export const building = zoneData.building;
 export const floors = zoneData.floors as Floor[];
 const zones = zoneData.zones as Zone[];
+const decor = zoneData.decor as Decor[];
+
+export function listDecor(): Decor[] {
+  return decor;
+}
+
+/** The access point named after a room, if it has one. */
+export function apForZone(zoneId: string): ApEntry | null {
+  return apEntries.find((entry) => entry.zoneId === zoneId) ?? null;
+}
 const points = pointData.points as LocationPoint[];
 const apEntries = apData.entries as ApEntry[];
 

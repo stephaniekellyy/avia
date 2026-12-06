@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "Avia - Bantuan Aksesibilitas",
   "short_name": "Avia",
   "description": "Minta bantuan petugas keamanan di Gedung BINUS Syahdan. Request accessibility assistance in the BINUS Syahdan building.",
@@ -7,7 +7,7 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "theme_color": "#0B4FA8",
+  "theme_color": "#1D4ED8",
   "background_color": "#FFFFFF",
   "lang": "id",
   "dir": "ltr",

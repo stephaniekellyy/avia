@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import { contrastRatio, formatRatio, hexToRgb, relativeLuminance } from './contrast';
 import { palette, requiredRatio, tokenPairs } from './tokens';
 
@@ -45,7 +45,7 @@ describe('Avia palette meets WCAG 2.2 AA', () => {
   );
 
   // Printed so the measured values land in CI output and can be quoted in the
-  // design-system page and the project report.
+  // project report.
   it('reports every measured ratio', () => {
     const report = tokenPairs.map((pair) => {
       const ratio = contrastRatio(palette[pair.foreground], palette[pair.background]);

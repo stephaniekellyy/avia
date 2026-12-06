@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createRequest, transitionRequest, type HelpType, type RequestStatus } from './requests';
+import { demoRequestSamples } from './demo-seed';
 import { resolveLocation } from './location';
 import { getCurrentUser } from './session';
 import { findZone, zoneFullName } from './zones';
@@ -65,15 +66,7 @@ export async function advanceRequest(formData: FormData) {
 export async function seedDemoRequests(formData: FormData) {
   const locale = String(formData.get('locale') ?? 'id');
 
-  const samples: Array<{ type: HelpType; zoneId: string; name: string; note: string }> = [
-    { type: 'wheelchair', zoneId: 'l3-lift-west', name: 'Dina Pratiwi', note: 'Menunggu di depan lift' },
-    { type: 'stairs', zoneId: 'l1-tangga-barat', name: 'Fajar Nugroho', note: '' },
-    { type: 'escort', zoneId: 'ld-gardu-barat', name: 'Rizky Hidayat', note: 'Menuju ruang L1A' },
-    { type: 'medical', zoneId: 'ld-kantin', name: 'Intan Permata', note: 'Pusing, butuh ke poliklinik' },
-    { type: 'wheelchair', zoneId: 'l2-lift-west', name: 'Yoga Saputra', note: '' },
-  ];
-
-  for (const sample of samples) {
+  for (const sample of demoRequestSamples) {
     const zone = findZone(sample.zoneId);
     await createRequest({
       type: sample.type,

@@ -87,15 +87,20 @@ export function SosButton({
         }}
         onKeyUp={stop}
         onBlur={stop}
-        className="relative flex min-h-[12rem] w-full items-center justify-center overflow-hidden rounded-card bg-danger text-2xl font-bold text-white disabled:opacity-80"
+        className="relative mx-auto flex size-44 items-center justify-center overflow-hidden rounded-full bg-white text-danger-700 ring-[16px] ring-white/20 disabled:opacity-80"
       >
+        {/* The fill rises as the hold progresses: a visual countdown that
+            does not rely on reading text. */}
         <span
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 bg-white/30"
+          className="absolute inset-x-0 bottom-0 bg-danger/20"
           style={{ height: `${progress}%` }}
         />
-        <span className="relative">
-          {sending ? labels.sending : progress > 0 ? labels.holding : labels.hold}
+        <span className="relative flex flex-col items-center px-4 text-center">
+          <span className="text-4xl font-black tracking-wide">SOS</span>
+          <span className="mt-1 text-xs font-bold leading-tight">
+            {sending ? labels.sending : progress > 0 ? labels.holding : labels.hold}
+          </span>
         </span>
       </button>
 

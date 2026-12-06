@@ -1,9 +1,9 @@
-import { getLocale } from 'next-intl/server';
+﻿import { getLocale } from 'next-intl/server';
 import type { Viewport } from 'next';
 import './globals.css';
 
 export const viewport: Viewport = {
-  themeColor: '#0B4FA8',
+  themeColor: '#1D4ED8',
   // Never block zoom: pinch-zoom is an accessibility requirement (WCAG 1.4.4).
   width: 'device-width',
   initialScale: 1,

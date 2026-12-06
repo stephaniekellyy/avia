@@ -28,8 +28,8 @@ export default async function HelpPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">{t('title')}</h1>
-        <p className="mt-2 max-w-prose text-base">{t('intro')}</p>
+        <h1 className="text-2xl font-extrabold text-blue-950 sm:text-3xl">{t('title')}</h1>
+        <p className="mt-1 max-w-prose text-sm text-muted sm:text-base">{t('intro')}</p>
       </div>
 
       <HelpRequestForm
@@ -47,6 +47,7 @@ export default async function HelpPage({
         labels={{
           chooseType: t('chooseType'),
           types: Object.fromEntries(types.map((type) => [type, t(`types.${type}`)])),
+          hints: Object.fromEntries(types.map((type) => [type, t(`hints.${type}`)])),
           noteLabel: t('noteLabel'),
           notePlaceholder: t('notePlaceholder'),
           nameLabel: t('nameLabel'),

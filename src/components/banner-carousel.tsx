@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
+import { Icon } from './icons';
 import { cn } from '@/lib/cn';
 
 interface Slide {
@@ -10,16 +11,13 @@ interface Slide {
 }
 
 /**
- * Simple banner carousel for the landing page.
- *
- * Manual control only, no auto-advance: moving content is a common
- * accessibility problem and the demo does not need it.
+ * Banner carousel. Manual control only, no auto-advance: moving content is a
+ * common accessibility problem and the demo does not need it.
  */
 export function BannerCarousel({ slides }: { slides: Slide[] }) {
   const t = useTranslations('landing');
   const [index, setIndex] = React.useState(0);
   const total = slides.length;
-
   const go = (next: number) => setIndex(((next % total) + total) % total);
   const slide = slides[index];
 
@@ -27,57 +25,62 @@ export function BannerCarousel({ slides }: { slides: Slide[] }) {
     <section
       aria-roledescription="carousel"
       aria-label={t('carouselLabel')}
-      className="overflow-hidden rounded-card border border-border"
+      className="overflow-hidden rounded-2xl border border-line bg-white"
     >
-      <div className="bg-blue-700 p-6 text-white sm:p-8">
-        <div aria-live="polite" aria-atomic="true">
-          <p className="text-sm text-white/90">
+      <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+        <span
+          aria-hidden="true"
+          className="grid size-11 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-700"
+        >
+          <Icon name="bulb" className="size-6" />
+        </span>
+
+        <div aria-live="polite" aria-atomic="true" className="min-w-0 flex-1">
+          <p className="text-xs font-bold uppercase tracking-wider text-muted">
             {t('slideOf', { current: index + 1, total })}
           </p>
-          <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">{slide.title}</h2>
-          <p className="mt-2 max-w-prose text-white/95">{slide.body}</p>
+          <h2 className="mt-0.5 text-base font-extrabold text-blue-950">{slide.title}</h2>
+          <p className="text-sm text-muted">{slide.body}</p>
         </div>
 
-        <div className="mt-5 flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
             onClick={() => go(index - 1)}
-            className="target rounded-card border border-white/70 px-3 text-white hover:bg-white/10"
+            className="target grid place-items-center rounded-xl border border-border bg-white text-blue-700"
           >
             <span className="sr-only">{t('prev')}</span>
-            <span aria-hidden="true">&larr;</span>
+            <Icon name="back" />
           </button>
           <button
             type="button"
             onClick={() => go(index + 1)}
-            className="target rounded-card border border-white/70 px-3 text-white hover:bg-white/10"
+            className="target grid place-items-center rounded-xl border border-border bg-white text-blue-700"
           >
             <span className="sr-only">{t('next')}</span>
-            <span aria-hidden="true">&rarr;</span>
+            <Icon name="chev" />
           </button>
-
-          <div className="ml-2 flex gap-2">
-            {slides.map((item, i) => (
-              // A small visual dot inside a full 44px target, so the control
-              // stays easy to hit (WCAG 2.5.8) without looking oversized.
-              <button
-                key={item.title}
-                type="button"
-                aria-current={i === index ? 'true' : undefined}
-                onClick={() => go(i)}
-                className="target grid place-items-center rounded-card"
-              >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    'block size-3 rounded-full border border-white',
-                    i === index ? 'bg-white' : 'bg-transparent',
-                  )}
-                />
-                <span className="sr-only">{item.title}</span>
-              </button>
+          <ul className="ml-1 flex">
+            {slides.map((item, dot) => (
+              <li key={item.title}>
+                <button
+                  type="button"
+                  aria-current={dot === index ? 'true' : undefined}
+                  onClick={() => go(dot)}
+                  className="target grid place-items-center"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'block size-2.5 rounded-full',
+                      dot === index ? 'bg-blue-700' : 'bg-line',
+                    )}
+                  />
+                  <span className="sr-only">{item.title}</span>
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

@@ -2,74 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
-/**
- * Avia tokens. Values mirror src/lib/tokens.ts, which is the source of truth
- * verified by src/lib/contrast.test.ts.
- */
 @layer base {
   :root {
-    --avia-blue-900: #062b5b;
-    --avia-blue-700: #0b4fa8;
-    --avia-blue-500: #1a73e8;
-    --avia-blue-50: #eef4ff;
-    --avia-danger: #b3261e;
-    --avia-warning: #8a5300;
-    --avia-success: #1b5e20;
-    --avia-border: #5a7ca8;
-    --avia-surface: #ffffff;
+    /* Light surfaces: blue-700 ring (6.7:1 on white). */
+    --avia-focus: #1d4ed8;
+  }
+
+  /* Dark surfaces (sidebar, hero, guard app, SOS): amber ring, as in the
+     approved preview. Amber is 2.15:1 on white, so it is never used there. */
+  .theme-dark {
+    --avia-focus: #f59e0b;
   }
 
   html {
-    /* Never set a px font-size on html: it breaks user text scaling. */
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--avia-surface);
-    color: var(--avia-blue-900);
+    background-color: #f4f7fc;
+    color: #0f172a;
   }
 
-  /*
-   * Visible focus for keyboard users on every interactive element.
-   * blue-500 measures 4.53:1 against white, comfortably above the 3:1
-   * non-text contrast requirement, and the white offset keeps the ring
-   * visible on blue-700 surfaces too.
-   */
   :focus-visible {
-    outline: 3px solid var(--avia-blue-500);
+    outline: 3px solid var(--avia-focus);
     outline-offset: 2px;
-    border-radius: 2px;
   }
 
-  /* Only suppress the ring for pointer users, never for keyboard users. */
   :focus:not(:focus-visible) {
     outline: none;
   }
 
-  /* Headings inherit the accessible body colour by default. */
   h1,
   h2,
   h3,
   h4 {
-    color: var(--avia-blue-900);
     text-wrap: balance;
   }
 }
 
 @layer utilities {
-  /* WCAG 2.2 Target Size (Minimum): 24px is the floor, 44px is our standard. */
   .target {
     min-inline-size: 2.75rem;
     min-block-size: 2.75rem;
   }
 
-  /* Help request and SOS class actions get a larger target. */
   .target-lg {
     min-inline-size: 3rem;
     min-block-size: 3rem;
   }
 
-  /* Visually hidden but available to assistive technology. */
   .sr-only-focusable:not(:focus):not(:active) {
     position: absolute;
     inline-size: 1px;
@@ -80,7 +61,19 @@
   }
 }
 
-/* Respect the user's motion preference (WCAG 2.3.3). */
+/* Floor-plan zones are SVG groups, where an outline does not render
+   reliably, so focus is drawn on the zone's own wall instead. */
+.plan-zone:focus {
+  outline: none;
+}
+.plan-zone:focus-visible .zone-shape {
+  stroke: var(--avia-focus);
+  stroke-width: 8px;
+}
+.plan-zone[data-hover='true']:hover .zone-shape {
+  fill: #eff6ff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

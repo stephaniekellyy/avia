@@ -8,7 +8,7 @@ import { HtmlLangSync } from '@/components/html-lang-sync';
 import { ServiceWorkerRegistrar } from '@/components/service-worker-registrar';
 import { getCurrentUser } from '@/lib/session';
 import { signOut } from '@/lib/session-actions';
-import { navKeysFor } from '@/lib/nav-items';
+import { bottomKeysFor, navKeysFor } from '@/lib/nav-items';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -66,6 +66,7 @@ export default async function LocaleLayout({
       <AppShell
         locale={locale}
         navKeys={navKeysFor(user?.role ?? null)}
+        bottomKeys={bottomKeysFor(user?.role ?? null)}
         signOutAction={signOut}
         user={
           user ? { name: user.name, initials: user.initials, roleLabel: t(user.role) } : null

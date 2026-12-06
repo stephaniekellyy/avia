@@ -39,7 +39,7 @@ export function LocaleSwitcher() {
             router.replace(pathname, { locale: next });
           });
         }}
-        className="target rounded-card border border-border bg-white px-3 py-2 text-base text-blue-900"
+        className="target rounded-xl border border-border bg-white px-2.5 py-2 text-sm font-semibold text-ink"
       >
         {locales.map((value) => (
           <option key={value} value={value}>

@@ -9,7 +9,11 @@
     "languageLabel": "Bahasa",
     "languageIndonesian": "Bahasa Indonesia",
     "languageEnglish": "English",
-    "taskOnePlaceholder": "Versi demo. Data belum tersimpan permanen."
+    "taskOnePlaceholder": "Versi demo. Data belum tersimpan permanen.",
+    "menu": "Menu",
+    "quickNavigation": "Navigasi cepat",
+    "footer": "Versi demo untuk Gedung BINUS Syahdan. Data disimulasikan.",
+    "back": "Kembali"
   },
   "nav": {
     "home": "Beranda",
@@ -17,14 +21,13 @@
     "sos": "SOS",
     "requests": "Permintaan Saya",
     "map": "Peta Gedung",
-    "adminZones": "Registri Zona",
-    "navigation": "Navigasi",
-    "facilities": "Fasilitas",
-    "report": "Lapor",
+    "adminZones": "Zona & Wi-Fi",
+    "navigation": "Navigasi Aksesibel",
+    "facilities": "Status Fasilitas",
+    "report": "Lapor Kendala",
     "profile": "Profil",
-    "guard": "Petugas",
-    "admin": "Admin",
-    "designSystem": "Sistem Desain"
+    "guard": "Antrean Petugas",
+    "admin": "Dasbor Admin"
   },
   "roles": {
     "user": "Pengguna dengan disabilitas",
@@ -46,10 +49,10 @@
   "landing": {
     "title": "Selamat datang di Avia",
     "intro": "Minta bantuan, cari rute bebas tangga, dan lihat status fasilitas di Gedung BINUS Syahdan.",
-    "carouselLabel": "Banner informasi",
-    "prev": "Banner sebelumnya",
-    "next": "Banner berikutnya",
-    "slideOf": "Banner {current} dari {total}",
+    "carouselLabel": "Informasi",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "slideOf": "Info {current} dari {total}",
     "slides": [
       {
         "title": "Bantuan dalam satu ketukan",
@@ -73,15 +76,46 @@
     "demoNoteBody": "Ini adalah prototipe. Permintaan bantuan, status fasilitas, dan notifikasi disimulasikan dan tidak dikirim ke petugas sungguhan."
   },
   "features": {
-    "help": { "title": "Minta Bantuan", "body": "Kursi roda, tangga, pendampingan, atau medis." },
-    "sos": { "title": "SOS Darurat", "body": "Panggil semua petugas sekaligus." },
-    "map": { "title": "Peta Gedung", "body": "Denah 4 lantai, zona, dan titik QR/NFC." },
-    "navigation": { "title": "Navigasi Aksesibel", "body": "Rute bebas tangga memakai lift dan ramp." },
-    "facilities": { "title": "Status Fasilitas", "body": "Lift, ramp, pintu otomatis, dan toilet." },
-    "report": { "title": "Lapor Kerusakan", "body": "Laporkan hambatan atau fasilitas rusak." },
-    "guard": { "title": "Aplikasi Petugas", "body": "Antrean permintaan untuk satpam." },
-    "admin": { "title": "Dasbor Admin", "body": "Laporan dan pemantauan untuk pengelola gedung." },
-    "designSystem": { "title": "Sistem Desain", "body": "Token warna dan komponen Avia." }
+    "help": {
+      "title": "Minta Bantuan",
+      "body": "Kursi roda, tangga, pendampingan, medis."
+    },
+    "sos": {
+      "title": "SOS Darurat",
+      "body": "Panggil semua petugas sekaligus."
+    },
+    "map": {
+      "title": "Peta Gedung",
+      "body": "Denah 4 lantai dan titik QR."
+    },
+    "navigation": {
+      "title": "Navigasi Aksesibel",
+      "body": "Rute bebas tangga."
+    },
+    "facilities": {
+      "title": "Status Fasilitas",
+      "body": "Lift, ramp, pintu, toilet."
+    },
+    "report": {
+      "title": "Lapor Kendala",
+      "body": "Laporkan hambatan aksesibilitas."
+    },
+    "guard": {
+      "title": "Antrean Petugas",
+      "body": "Permintaan masuk untuk satpam."
+    },
+    "admin": {
+      "title": "Dasbor Admin",
+      "body": "Laporan dan pemantauan gedung."
+    },
+    "requests": {
+      "title": "Permintaan Saya",
+      "body": "Riwayat dan status permintaan."
+    },
+    "profile": {
+      "title": "Profil Aksesibilitas",
+      "body": "Atur kebutuhan Anda."
+    }
   },
   "needs": {
     "wheelchair": "Pengguna kursi roda",
@@ -97,7 +131,7 @@
   },
   "help": {
     "title": "Minta bantuan",
-    "intro": "Pilih jenis bantuan yang Anda butuhkan. Lokasi dapat diubah jika tidak sesuai.",
+    "intro": "Pilih jenis bantuan. Lokasi terisi otomatis dan masih bisa Anda ubah.",
     "chooseType": "Jenis bantuan",
     "types": {
       "wheelchair": "Bantu dorong kursi roda",
@@ -130,7 +164,14 @@
     "accepted": "Diterima petugas Budi",
     "onTheWay": "Petugas menuju lokasi Anda",
     "reset": "Buat permintaan baru",
-    "statusHeading": "Status permintaan"
+    "statusHeading": "Status permintaan",
+    "hints": {
+      "wheelchair": "Bantu dorong antar area",
+      "stairs": "Pendampingan di tangga",
+      "escort": "Temani saya ke ruangan",
+      "medical": "Saya merasa tidak sehat",
+      "other": "Jelaskan di catatan"
+    }
   },
   "sos": {
     "title": "SOS darurat",
@@ -141,22 +182,32 @@
     "locationHeading": "Lokasi yang akan dibagikan",
     "noLocationStillSends": "SOS tetap dikirim meskipun lokasi belum terdeteksi. Petugas akan menghubungi Anda.",
     "notified": "Akan diberi tahu",
-    "fanoutNote": "Berbeda dengan permintaan biasa, SOS tidak diberikan ke satu petugas saja, tetapi muncul di antrean semua petugas dengan prioritas tertinggi."
+    "fanoutNote": "Berbeda dengan permintaan biasa, SOS tidak diberikan ke satu petugas saja, tetapi muncul di antrean semua petugas dengan prioritas tertinggi.",
+    "fanoutCount": "{count} penerima diberi tahu sekaligus"
   },
   "navigation": {
     "title": "Navigasi aksesibel",
-    "intro": "Rute dari Lobi Utama ke ruang L3A tanpa tangga.",
-    "routeHeading": "Lobi Utama ke L3A",
+    "intro": "Rute bebas tangga dari Lift Barat ke Ruang L1C di Lantai 1.",
+    "routeHeading": "Langkah rute",
     "stepFree": "Bebas tangga",
-    "duration": "Perkiraan 7 menit",
-    "warning": "Lift J-Block Timur rusak",
+    "duration": "Sekitar 3 menit",
+    "warning": "Lift Timur tidak berfungsi",
     "steps": [
-      "Dari Lobi Utama, maju lurus 20 meter melewati Poliklinik.",
-      "Belok kanan menuju Lobi Lift Barat.",
-      "Gunakan Lift L-Block Barat ke Lantai 3.",
-      "Keluar lift, belok kiri ke koridor L3.",
-      "Ruang L3A berada 15 meter di sebelah kanan."
-    ]
+      "Dari Lift Barat, keluar ke koridor L.",
+      "Belok kanan menuju deretan ruang L1A hingga L1F.",
+      "Lewati L1A dan L1B di sebelah kanan Anda.",
+      "Ruang L1C berada 8 meter di depan, sebelah kanan."
+    ],
+    "planLabel": "Denah Lantai 1 dengan rute bebas tangga ke L1C",
+    "you": "Anda",
+    "instruction": "Maju 12 m, lalu belok kanan",
+    "instructionHint": "Lift Barat ada di sebelah kiri Anda. Koridor L menuju L1C.",
+    "guidanceHeading": "Panduan",
+    "voiceOn": "Suara aktif",
+    "hapticOn": "Getar aktif",
+    "repeat": "Ulangi instruksi",
+    "summaryTime": "3 menit - 120 m",
+    "summaryDetail": "Tanpa tangga - 1 lift"
   },
   "facilities": {
     "title": "Status fasilitas",
@@ -164,12 +215,18 @@
     "caption": "Status fasilitas Gedung BINUS Syahdan",
     "colFacility": "Fasilitas",
     "colFloor": "Lantai",
-    "colStatus": "Status"
+    "colStatus": "Status",
+    "status": {
+      "operational": "Berfungsi",
+      "degraded": "Terganggu",
+      "outOfService": "Tidak berfungsi"
+    },
+    "routingNote": "Fasilitas yang tidak berfungsi otomatis dihindari saat Avia menyusun rute Anda."
   },
   "report": {
-    "title": "Lapor kerusakan",
+    "title": "Lapor kendala",
     "intro": "Laporkan hambatan aksesibilitas agar dapat diperbaiki pengelola gedung.",
-    "whatLabel": "Apa yang rusak atau menghalangi?",
+    "whatLabel": "Ceritakan masalahnya",
     "whatPlaceholder": "Contoh: ramp terhalang sepeda motor",
     "locationLabel": "Lokasi",
     "zones": [
@@ -188,8 +245,20 @@
     },
     "submit": "Kirim laporan",
     "submitted": "Laporan terkirim",
-    "submittedBody": "Laporan Anda diteruskan ke tim pemeliharaan. Status fasilitas akan diperbarui setelah diperiksa.",
-    "another": "Buat laporan lain"
+    "submittedBody": "Laporan Anda diteruskan ke tim pemeliharaan. Status fasilitas diperbarui setelah diperiksa.",
+    "another": "Buat laporan lain",
+    "kindLabel": "Apa yang bermasalah?",
+    "kinds": {
+      "lift": "Lift",
+      "ramp": "Ramp",
+      "door": "Pintu",
+      "toilet": "Toilet aksesibel",
+      "tactile": "Jalur pemandu",
+      "parking": "Parkir",
+      "other": "Lainnya"
+    },
+    "notifyLabel": "Beri tahu saya bila sudah diperbaiki",
+    "ticket": "Nomor tiket"
   },
   "profile": {
     "title": "Profil saya",
@@ -201,7 +270,29 @@
     "needsHint": "Pilih semua yang sesuai. Informasi ini hanya dibagikan kepada petugas saat Anda meminta bantuan.",
     "save": "Simpan profil",
     "privacyHeading": "Privasi",
-    "privacyBody": "Data disabilitas termasuk data pribadi sensitif. Pada versi demo ini data tidak disimpan di server."
+    "privacyBody": "Data disabilitas termasuk data pribadi sensitif. Pada versi demo ini data tidak disimpan di server.",
+    "signInFirst": "Masuk dengan akun demo untuk melihat dan mengatur profil aksesibilitas.",
+    "expired": "Profil sementara sudah berakhir",
+    "displayHeading": "Tampilan dan peringatan",
+    "switches": {
+      "highContrast": "Kontras tinggi",
+      "largeText": "Teks besar",
+      "simplifiedUi": "Tampilan sederhana",
+      "visualAlerts": "Peringatan visual dan getar",
+      "voiceGuidance": "Panduan suara"
+    },
+    "switchHints": {
+      "highContrast": "Warna lebih tegas",
+      "largeText": "Ukuran teks lebih besar",
+      "simplifiedUi": "Lebih sedikit pilihan, tombol lebih besar",
+      "visualAlerts": "Kedip layar untuk alarm",
+      "voiceGuidance": "Instruksi dibacakan"
+    },
+    "safetyHeading": "Keselamatan",
+    "evacOptIn": "Daftar evakuasi prioritas",
+    "evacOptInHint": "Petugas hanya melihat zona terakhir Anda saat keadaan darurat.",
+    "emergencyContact": "Kontak darurat",
+    "emergencyContactValue": "Ibu Sari - 0812-xxxx-210"
   },
   "requestStatuses": {
     "sent": "Permintaan terkirim",
@@ -213,7 +304,7 @@
   },
   "requestStatus": {
     "title": "Status permintaan",
-    "reference": "Nomor permintaan",
+    "reference": "No.",
     "progressHeading": "Tahapan",
     "stepDone": "selesai",
     "stepPending": "belum",
@@ -222,7 +313,9 @@
     "awaitingGuard": "Menunggu petugas",
     "unknownLocation": "Lokasi belum dikonfirmasi",
     "confirmDone": "Konfirmasi bantuan selesai",
-    "cancel": "Batalkan permintaan"
+    "cancel": "Batalkan permintaan",
+    "minutesElapsed": "menit berjalan",
+    "awaitingGuardHint": "Permintaan Anda sedang diteruskan"
   },
   "requestsList": {
     "title": "Permintaan saya",
@@ -246,7 +339,8 @@
     "accept": "Terima",
     "onTheWay": "Menuju lokasi",
     "arrived": "Sudah tiba",
-    "complete": "Selesaikan"
+    "complete": "Selesaikan",
+    "appLabel": "Aplikasi petugas"
   },
   "admin": {
     "title": "Dasbor Pengelola Gedung",
@@ -272,45 +366,57 @@
     "seed": "Tambah data contoh",
     "clear": "Kosongkan data",
     "storageFile": "Penyimpanan: berkas JSON",
-    "storageMemory": "Penyimpanan: memori (hanya sementara)"
-  },
-  "designSystem": {
-    "title": "Sistem Desain Avia",
-    "intro": "Token warna, tipografi, dan komponen dasar beserta rasio kontras terukur.",
-    "paletteHeading": "Palet warna dan rasio kontras",
-    "colPair": "Pasangan",
-    "colMeasured": "Terukur",
-    "colRequired": "Minimum",
-    "colResult": "Hasil",
-    "pass": "Lulus",
-    "fail": "Gagal",
-    "typographyHeading": "Skala tipografi",
-    "buttonsHeading": "Tombol dan ukuran target",
-    "statusHeading": "Label status",
-    "paletteTable": "Tabel rasio kontras",
-    "targetNote": "Target minimum 44x44 piksel, dan 48x48 piksel untuk tombol bantuan dan SOS."
+    "storageMemory": "Penyimpanan: memori (hanya sementara)",
+    "kpiOpenNote": "{sos} SOS aktif",
+    "kpiTotalNote": "{done} selesai",
+    "kpiTarget": "Target SLA 60 detik",
+    "kpiCompleteNote": "Dari dikirim sampai selesai",
+    "kpiFacilities": "Fasilitas bermasalah",
+    "kpiFacilitiesNote": "Memengaruhi rute",
+    "kpiZones": "Zona terpetakan",
+    "kpiZonesNote": "{floors} lantai",
+    "guardsHeading": "Waktu respons petugas",
+    "guardsBody": "Median waktu dari permintaan dikirim sampai diterima.",
+    "slaNote": "Target SLA: diterima dalam 60 detik.",
+    "legendFewer": "Lebih sedikit",
+    "legendMore": "Lebih banyak",
+    "insight": "Temuan",
+    "insightBody": "{zone} paling sering memunculkan permintaan bantuan. Zona ini kandidat utama perbaikan fasilitas.",
+    "viewZones": "Lihat registri zona"
   },
   "map": {
-    "title": "Peta & Zona Gedung",
-    "intro": "Pilih lantai, lalu pilih zona pada denah atau pada daftar di bawahnya.",
+    "title": "Peta Gedung",
+    "intro": "Denah resmi Gedung BINUS Syahdan. Pilih lantai, lalu pilih ruangan di denah atau di daftar.",
     "chooseFloor": "Pilih lantai",
     "planLabel": "Denah {floor}",
-    "zoneListHeading": "Daftar zona",
-    "detailHeading": "Detail zona",
-    "nothingSelected": "Belum ada zona yang dipilih.",
+    "zoneListHeading": "Daftar ruangan",
+    "detailHeading": "Detail ruangan",
+    "nothingSelected": "Pilih ruangan di denah atau di daftar.",
     "code": "Kode",
     "type": "Jenis",
     "pointsHeading": "Titik QR / NFC",
     "noPoints": "Belum ada plat QR atau NFC di zona ini.",
     "qrOnly": "QR",
     "qrAndNfc": "QR + NFC",
-    "simHeading": "Simulasi Wi-Fi",
+    "simHeading": "Simulasi Wi-Fi absensi",
     "simulated": "SIMULASI",
-    "simBody": "Peramban tidak dapat membaca BSSID atau memindai Wi-Fi, dan kontroler Wi-Fi kampus belum terhubung. Pilih titik akses di bawah untuk meniru deteksi lokasi lewat Wi-Fi.",
-    "simApLabel": "Titik akses terhubung",
-    "simNone": "Tidak terhubung",
-    "simApply": "Terapkan",
-    "simClear": "Hapus lokasi tersimpan"
+    "simBody": "Seperti absensi Wi-Fi kampus, lokasi diketahui dari Wi-Fi ruangan yang Anda sambungkan. Peramban tidak dapat membacanya, jadi pilih Wi-Fi ruangan di sini.",
+    "simApLabel": "Tersambung ke Wi-Fi ruangan",
+    "simNone": "Tidak tersambung",
+    "simApply": "Sambungkan",
+    "simClear": "Putuskan dan hapus lokasi",
+    "planScroll": "Area denah {floor}, dapat digeser",
+    "legendTitle": "Keterangan denah",
+    "legendRoom": "Ruangan",
+    "legendLift": "Lift / toilet",
+    "legendParking": "Parkir motor",
+    "legendAssembly": "Titik kumpul",
+    "legendBlocked": "Tidak berfungsi",
+    "search": "Cari ruangan",
+    "searchPlaceholder": "Cari, mis. L1C",
+    "noResults": "Tidak ada ruangan yang cocok.",
+    "apLabel": "Wi-Fi ruangan",
+    "simCurrent": "Tersambung ke {ap}"
   },
   "zoneTypes": {
     "classroom": "Ruang kelas",
@@ -340,7 +446,8 @@
       "wifi": "Wi-Fi",
       "manual": "dipilih manual",
       "unknown": "tidak diketahui"
-    }
+    },
+    "unknownShort": "Sambungkan Wi-Fi ruangan atau pindai QR"
   },
   "scan": {
     "title": "Minta bantuan di titik ini",
@@ -394,5 +501,58 @@
     "operational": "Berfungsi",
     "degraded": "Terganggu",
     "outOfService": "Tidak berfungsi"
+  },
+  "navShort": {
+    "home": "Beranda",
+    "help": "Bantuan",
+    "sos": "SOS",
+    "requests": "Permintaan",
+    "map": "Peta",
+    "navigation": "Rute",
+    "facilities": "Fasilitas",
+    "report": "Lapor",
+    "profile": "Profil",
+    "guard": "Antrean",
+    "admin": "Dasbor",
+    "adminZones": "Zona"
+  },
+  "navGroups": {
+    "assist": "Bantuan",
+    "building": "Gedung",
+    "operations": "Operasional",
+    "account": "Akun"
+  },
+  "home": {
+    "greeting": "Selamat datang,",
+    "guest": "Tamu",
+    "signInCta": "Masuk",
+    "changeLocation": "Ubah",
+    "requestHelp": "Minta Bantuan",
+    "requestHelpHint": "Sekali tekan, petugas terdekat diberi tahu",
+    "sos": "SOS Darurat",
+    "sosHold": "Tahan 1,5 s",
+    "quickHeading": "Akses cepat",
+    "moreHeading": "Fitur lainnya",
+    "profileHeading": "Profil saya",
+    "profileEdit": "Ubah profil",
+    "profileExpired": "Profil sementara sudah berakhir",
+    "notSignedIn": "Anda belum masuk. Pilih akun demo untuk melihat profil dan kebutuhan aksesibilitas.",
+    "facilityAlert": "{name} tidak berfungsi.",
+    "facilityAlertBody": "Rute Anda otomatis dialihkan ke fasilitas lain.",
+    "facilityAlertLink": "Lihat status fasilitas",
+    "slides": [
+      {
+        "title": "Bantuan dalam satu ketukan",
+        "body": "Pilih jenis bantuan, lokasi Anda terkirim otomatis, dan petugas terdekat menerima permintaan."
+      },
+      {
+        "title": "Rute bebas tangga",
+        "body": "Avia memilih rute yang memakai lift dan ramp, serta menghindari fasilitas yang rusak."
+      },
+      {
+        "title": "Tombol SOS darurat",
+        "body": "Tahan tombol SOS 1,5 detik untuk memanggil seluruh petugas dan pos keamanan sekaligus."
+      }
+    ]
   }
 }

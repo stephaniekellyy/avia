@@ -1,3 +1,4 @@
+﻿import type { IconName } from '@/components/icons';
 import type { Role } from './users';
 
 export type NavKey =
@@ -12,8 +13,9 @@ export type NavKey =
   | 'profile'
   | 'guard'
   | 'admin'
-  | 'adminZones'
-  | 'designSystem';
+  | 'adminZones';
+
+export type NavGroup = 'assist' | 'building' | 'operations' | 'account';
 
 export const navHref: Record<NavKey, string> = {
   home: '/',
@@ -28,24 +30,73 @@ export const navHref: Record<NavKey, string> = {
   guard: '/guard',
   admin: '/admin',
   adminZones: '/admin/zones',
-  designSystem: '/design-system',
 };
 
+export const navIcon: Record<NavKey, IconName> = {
+  home: 'home',
+  help: 'hand',
+  sos: 'shield',
+  requests: 'list',
+  map: 'map',
+  navigation: 'walk',
+  facilities: 'lift',
+  report: 'wrench',
+  profile: 'user',
+  guard: 'bell',
+  admin: 'grid',
+  adminZones: 'wifi',
+};
+
+export const navGroupOf: Record<NavKey, NavGroup> = {
+  home: 'assist',
+  help: 'assist',
+  sos: 'assist',
+  requests: 'assist',
+  map: 'building',
+  navigation: 'building',
+  facilities: 'building',
+  report: 'building',
+  guard: 'operations',
+  admin: 'operations',
+  adminZones: 'operations',
+  profile: 'account',
+};
+
+export const navGroupOrder: NavGroup[] = ['assist', 'operations', 'building', 'account'];
+
 /**
- * Which navigation entries each role sees. This is presentation-level
- * scoping for the demo, not access control: the routes themselves are not
- * gated, which the plan defers to a real auth implementation.
+ * Which navigation entries each role sees. Presentation-level scoping for the
+ * demo, not access control: the routes themselves are not gated.
  */
 const byRole: Record<Role, NavKey[]> = {
   user: ['home', 'help', 'sos', 'requests', 'map', 'navigation', 'facilities', 'report', 'profile'],
   guard: ['home', 'guard', 'map', 'facilities', 'report'],
   control_room: ['home', 'guard', 'admin', 'map', 'facilities'],
-  admin: ['home', 'admin', 'adminZones', 'map', 'facilities', 'report', 'designSystem'],
+  admin: ['home', 'admin', 'adminZones', 'map', 'facilities', 'report'],
   maintenance: ['home', 'report', 'map', 'facilities'],
   disability_services: ['home', 'admin', 'profile', 'map', 'facilities'],
 };
 
 export function navKeysFor(role: Role | null): NavKey[] {
-  if (!role) return ['home', 'map', 'designSystem'];
+  if (!role) return ['home', 'map', 'facilities'];
   return byRole[role];
+}
+
+/**
+ * The phone bottom bar: the three or four destinations a role uses most, plus
+ * a Menu button for everything else. Help and SOS are deliberately absent:
+ * they are the two big buttons on the home screen, one tap away.
+ */
+const bottomByRole: Record<Role, NavKey[]> = {
+  user: ['home', 'map', 'requests', 'profile'],
+  guard: ['guard', 'map', 'facilities'],
+  control_room: ['guard', 'admin', 'map'],
+  admin: ['admin', 'adminZones', 'map'],
+  maintenance: ['home', 'report', 'facilities'],
+  disability_services: ['home', 'admin', 'map'],
+};
+
+export function bottomKeysFor(role: Role | null): NavKey[] {
+  if (!role) return ['home', 'map', 'facilities'];
+  return bottomByRole[role];
 }

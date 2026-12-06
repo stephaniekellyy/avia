@@ -1,119 +1,365 @@
 'use client';
 
 import * as React from 'react';
-import type { Zone, ZoneType } from '@/lib/zones';
-import { cn } from '@/lib/cn';
+import type { Decor, Zone } from '@/lib/zones';
 
 /**
- * Clickable floor-plan schematic.
+ * Blueprint-style floor plan.
  *
- * Drawn as inline SVG rather than a map library: each zone is a real
- * <button>, so it is keyboard-reachable, screen-reader labelled and needs no
- * extra dependency. The geometry is a simplified version of the official
- * BINUS Syahdan plans, which is enough to pick a location.
+ * Every room sits at its position on the official BINUS Syahdan plan (940x700
+ * space) and is drawn with the plan's grey double walls, cyan motorcycle-park
+ * frames, pink plaza and green assembly points.
  *
- * Zone type is conveyed by fill AND by the text label and the accessible
- * name, never by colour alone.
+ * Interactive rooms are focusable SVG groups with role="button". The accessible
+ * name starts with the text printed in the room (WCAG 2.5.3 Label in Name).
+ * Badges, the route and markers live in a separate aria-hidden layer so they
+ * do not leak into room names.
  */
-const typeFill: Record<ZoneType, string> = {
-  classroom: 'fill-blue-50',
-  lab: 'fill-blue-50',
-  office: 'fill-white',
-  corridor: 'fill-white',
-  lift_lobby: 'fill-blue-700',
-  stairs: 'fill-white',
-  toilet: 'fill-blue-700',
-  parking: 'fill-white',
-  clinic: 'fill-danger',
-  support: 'fill-white',
-  guard_post: 'fill-success',
-  assembly_point: 'fill-success',
-  outdoor: 'fill-white',
-};
+type PlanZone = Pick<
+  Zone,
+  'id' | 'code' | 'label' | 'type' | 'x' | 'y' | 'w' | 'h' | 'icon' | 'variant' | 'vertical'
+>;
 
-const darkFill: ZoneType[] = ['lift_lobby', 'toilet', 'clinic', 'guard_post', 'assembly_point'];
+export interface FloorPlanProps {
+  zones: PlanZone[];
+  decor: Decor[];
+  /** Accessible name of the plan, e.g. "Denah Lantai 1". */
+  label: string;
+  /** Accessible name of the scroll container. */
+  scrollLabel: string;
+  typeLabels: Record<string, string>;
+  selectedId?: string | null;
+  onSelect?: (zoneId: string) => void;
+  highlightIds?: string[];
+  blockedIds?: string[];
+  route?: Array<[number, number]>;
+  youAt?: [number, number];
+  youLabel?: string;
+}
+
+const WALL = '#9CA3AF';
+const WALL_INNER = '#E5E7EB';
+const TEXT = '#1E293B';
+
+function fillFor(zone: PlanZone): { fill: string; stroke: string; width: number; text: string } {
+  if (zone.variant === 'motor') return { fill: '#ECFEFF', stroke: '#22D3EE', width: 4, text: TEXT };
+  if (zone.variant === 'area') return { fill: '#FFFFFF', stroke: '#CBD5E1', width: 1.5, text: TEXT };
+  if (zone.variant === 'plaza') return { fill: '#FBCFE8', stroke: '#DB2777', width: 2, text: TEXT };
+  if (zone.variant === 'landscape') return { fill: '#F0FDF4', stroke: WALL, width: 5, text: TEXT };
+
+  switch (zone.type) {
+    case 'assembly_point':
+      return { fill: '#15803D', stroke: '#166534', width: 2, text: '#FFFFFF' };
+    case 'guard_post':
+      return { fill: '#FEF3C7', stroke: '#D97706', width: 3, text: '#78350F' };
+    case 'lift_lobby':
+      return { fill: '#0B1F4B', stroke: '#0B1F4B', width: 2, text: '#FFFFFF' };
+    case 'stairs':
+      return { fill: '#FFFFFF', stroke: '#0F172A', width: 2, text: TEXT };
+    case 'toilet':
+      return { fill: '#0B1F4B', stroke: '#0B1F4B', width: 2, text: '#FFFFFF' };
+    default:
+      return { fill: '#FFFFFF', stroke: WALL, width: 5, text: TEXT };
+  }
+}
+
+function fontSizeFor(zone: PlanZone, lines: string[]): number {
+  const longest = Math.max(...lines.map((line) => line.length), 1);
+  const span = zone.vertical ? zone.h : zone.w;
+  const across = zone.vertical ? zone.w : zone.h;
+  const byWidth = (span - 6) / (longest * 0.62);
+  const byHeight = (across - 4) / (lines.length * 1.2);
+  return Math.max(6, Math.min(15, byWidth, byHeight));
+}
+
+function ZoneLabel({ zone, color }: { zone: PlanZone; color: string }) {
+  if (!zone.label) return null;
+  const lines = zone.vertical ? [zone.label.replace(/\n/g, ' ')] : zone.label.split('\n');
+  // Short motorcycle parks keep 34px on the left for the P badge.
+  const badgeInset = zone.variant === 'motor' && zone.h < 80 ? 34 : 0;
+  const size = fontSizeFor({ ...zone, w: zone.w - badgeInset * 2 }, lines);
+  const cx = zone.x + badgeInset + (zone.w - badgeInset) / 2;
+  const cy = zone.y + zone.h / 2;
+  const lineHeight = size * 1.15;
+  const firstY = cy - ((lines.length - 1) * lineHeight) / 2 + size * 0.35;
+
+  return (
+    <text
+      x={cx}
+      y={firstY}
+      textAnchor="middle"
+      fill={color}
+      fontSize={size}
+      fontWeight={600}
+      letterSpacing={zone.vertical ? 2 : 0}
+      transform={zone.vertical ? `rotate(-90 ${cx} ${cy})` : undefined}
+      className="pointer-events-none select-none"
+    >
+      {/* The trailing space keeps the lines apart in the element's text
+          ("M1A Lab Sisfo", not "M1ALab Sisfo"), which is what accessibility
+          tools compare against the accessible name (WCAG 2.5.3). */}
+      {lines.map((line, index) => (
+        <tspan key={index} x={cx} dy={index === 0 ? 0 : lineHeight}>
+          {index < lines.length - 1 ? `${line} ` : line}
+        </tspan>
+      ))}
+    </text>
+  );
+}
+
+function ZoneIcon({ zone, color }: { zone: PlanZone; color: string }) {
+  if (!zone.icon) return null;
+  const size = Math.min(zone.w, zone.h) * 0.62;
+  const x = zone.x + (zone.w - size) / 2;
+  const y = zone.y + (zone.h - size) / 2;
+  return (
+    <g
+      transform={`translate(${x} ${y}) scale(${size / 24})`}
+      fill="none"
+      stroke={color}
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="pointer-events-none"
+    >
+      {zone.icon === 'lift' ? (
+        <>
+          <rect x="5" y="3" width="14" height="18" rx="2" />
+          <path d="M9 9.5l3-3 3 3M9 14.5l3 3 3-3" />
+        </>
+      ) : (
+        <>
+          <circle cx="9" cy="5" r="1.6" />
+          <path d="M3 21h4v-4h4v-4h4V9h4M8.5 8v4l-2 3M8.5 12l2 2" />
+        </>
+      )}
+    </g>
+  );
+}
 
 export function FloorPlan({
   zones,
+  decor,
+  label,
+  scrollLabel,
+  typeLabels,
   selectedId,
   onSelect,
-  label,
-  zoneLabel,
-  typeLabel,
-}: {
-  zones: Zone[];
-  selectedId: string | null;
-  onSelect: (zone: Zone) => void;
-  label: string;
-  zoneLabel: (zone: Zone) => string;
-  typeLabel: (type: ZoneType) => string;
-}) {
-  return (
-    <div className="overflow-x-auto rounded-card border border-border bg-white p-2">
-      <svg
-        viewBox="0 0 100 90"
-        role="group"
-        aria-label={label}
-        className="h-auto w-full min-w-[32rem]"
-      >
-        {zones.map((zone) => {
-          const isSelected = zone.id === selectedId;
-          const isDark = darkFill.includes(zone.type);
+  highlightIds = [],
+  blockedIds = [],
+  route,
+  youAt,
+  youLabel,
+}: FloorPlanProps) {
+  const interactive = typeof onSelect === 'function';
 
-          return (
-            <g key={zone.id}>
-              {/*
-                SVG <a>/<button> is not reliable across browsers, so each zone
-                is a focusable <g> with an explicit role and keyboard handler.
-              */}
-              <g
-                role="button"
-                tabIndex={0}
-                aria-pressed={isSelected}
-                /*
-                  The code leads the accessible name because it is the only
-                  visible text in the shape. WCAG 2.5.3 (Label in Name)
-                  requires visible text to be part of the accessible name, so
-                  a voice-control user can say what they see.
-                */
-                aria-label={`${zone.code} ${zoneLabel(zone)}, ${typeLabel(zone.type)}`}
-                onClick={() => onSelect(zone)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    onSelect(zone);
-                  }
-                }}
-                className="cursor-pointer outline-offset-2 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-blue-500"
-              >
+  return (
+    <div
+      role="region"
+      aria-label={scrollLabel}
+      tabIndex={0}
+      className="overflow-x-auto rounded-2xl border border-line bg-white"
+    >
+      <svg
+        viewBox="0 0 940 700"
+        role={interactive ? 'group' : 'img'}
+        aria-label={label}
+        className="block h-auto w-full min-w-[720px]"
+      >
+        {/* Background and decoration from the blueprint, never interactive. */}
+        <g aria-hidden="true" className="pointer-events-none">
+          <rect x="2" y="2" width="936" height="696" rx="10" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="2" />
+          {decor.map((item, index) => {
+            if (item.kind === 'steps') {
+              const rows = 3;
+              return (
+                <g key={index} stroke={WALL} strokeWidth="4">
+                  {Array.from({ length: rows }, (_, row) => {
+                    const y = item.y + (row * (item.h ?? 18)) / (rows - 1);
+                    const inset = row * 8;
+                    return <line key={row} x1={item.x + inset} x2={item.x + (item.w ?? 100) - inset} y1={y} y2={y} />;
+                  })}
+                </g>
+              );
+            }
+            if (item.kind === 'box') {
+              const assembly = item.tone === 'assembly';
+              return (
+                <g key={index}>
+                  <rect
+                    x={item.x}
+                    y={item.y}
+                    width={item.w}
+                    height={item.h}
+                    rx="2"
+                    fill={assembly ? '#15803D' : '#FBCFE8'}
+                    stroke={assembly ? '#166534' : '#DB2777'}
+                    strokeWidth="1.5"
+                  />
+                  <text
+                    x={item.x + (item.w ?? 0) / 2}
+                    y={item.y + (item.h ?? 0) / 2 + 4}
+                    textAnchor="middle"
+                    fontSize={assembly ? 9 : 13}
+                    fontWeight={600}
+                    fill={assembly ? '#FFFFFF' : TEXT}
+                  >
+                    {item.text}
+                  </text>
+                </g>
+              );
+            }
+            const lines = (item.text ?? '').split('\n');
+            return (
+              <text key={index} x={item.x} y={item.y} textAnchor="middle" fontSize="18" fontWeight={600} fill="#334155">
+                {lines.map((line, row) => (
+                  <tspan key={row} x={item.x} dy={row === 0 ? 0 : 22}>
+                    {line}
+                  </tspan>
+                ))}
+              </text>
+            );
+          })}
+        </g>
+
+        {/* Rooms. */}
+        <g>
+          {zones.map((zone) => {
+            const style = fillFor(zone);
+            const selected = zone.id === selectedId;
+            const highlighted = highlightIds.includes(zone.id);
+            const plain = style.fill === '#FFFFFF' && zone.type !== 'stairs';
+            const fill = selected || highlighted ? '#DBEAFE' : style.fill;
+            const stroke = selected ? '#1D4ED8' : highlighted ? '#2563EB' : style.stroke;
+            const width = selected || highlighted ? 6 : style.width;
+            const textColor = selected || highlighted ? '#1E3A8A' : style.text;
+            const visibleText = zone.label.replace(/\n/g, ' ');
+            const name = [visibleText || zone.code, typeLabels[zone.type]].filter(Boolean).join(', ');
+
+            const shapes = (
+              <>
                 <rect
+                  className="zone-shape"
                   x={zone.x}
                   y={zone.y}
                   width={zone.w}
                   height={zone.h}
-                  rx={0.8}
-                  className={cn(
-                    'stroke-border',
-                    isSelected ? 'fill-blue-900' : typeFill[zone.type],
-                  )}
-                  strokeWidth={0.3}
+                  rx={zone.type === 'lift_lobby' || zone.type === 'toilet' ? 6 : 2}
+                  fill={fill}
+                  stroke={stroke}
+                  strokeWidth={width}
+                  strokeDasharray={zone.variant === 'area' ? '6 5' : undefined}
                 />
-                <text
-                  x={zone.x + zone.w / 2}
-                  y={zone.y + zone.h / 2 + 0.5}
-                  textAnchor="middle"
-                  className={cn(
-                    'pointer-events-none select-none',
-                    isSelected || isDark ? 'fill-white' : 'fill-blue-900',
-                  )}
-                  style={{ fontSize: zone.h < 6 ? 1.6 : 2 }}
-                >
-                  {zone.code}
-                </text>
+                {style.stroke === WALL && !selected && !highlighted && (
+                  <rect
+                    x={zone.x}
+                    y={zone.y}
+                    width={zone.w}
+                    height={zone.h}
+                    rx={2}
+                    fill="none"
+                    stroke={WALL_INNER}
+                    strokeWidth={1.5}
+                    className="pointer-events-none"
+                  />
+                )}
+                <ZoneIcon zone={zone} color={selected || highlighted ? '#1E3A8A' : style.text} />
+                <ZoneLabel zone={zone} color={textColor} />
+              </>
+            );
+
+            if (!interactive) return <g key={zone.id}>{shapes}</g>;
+
+            return (
+              <g
+                key={zone.id}
+                role="button"
+                tabIndex={0}
+                aria-pressed={selected}
+                aria-label={name}
+                data-hover={plain && !selected ? 'true' : 'false'}
+                onClick={() => onSelect(zone.id)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    onSelect(zone.id);
+                  }
+                }}
+                className="plan-zone cursor-pointer"
+              >
+                {shapes}
               </g>
+            );
+          })}
+        </g>
+
+        {/* Overlays: parking badges, out-of-service marks, route, position. */}
+        <g aria-hidden="true" className="pointer-events-none">
+          {zones
+            .filter((zone) => zone.type === 'parking' && zone.variant !== 'area')
+            .map((zone) => {
+              // Tall parks get the badge top-centre, as on the blueprint.
+              // Short ones get it at the left edge so it never covers the label.
+              const tall = zone.h >= 80;
+              const bx = tall ? zone.x + zone.w / 2 - 11 : zone.x + 6;
+              const by = tall ? zone.y + 8 : zone.y + zone.h / 2 - 11;
+              return (
+                <g key={`p-${zone.id}`}>
+                  <rect x={bx} y={by} width="22" height="22" rx="3" fill="#1D4ED8" />
+                  <text x={bx + 11} y={by + 17} textAnchor="middle" fontSize="15" fontWeight={800} fill="#FFFFFF">
+                    P
+                  </text>
+                </g>
+              );
+            })}
+
+          {zones
+            .filter((zone) => blockedIds.includes(zone.id))
+            .map((zone) => {
+              const cx = zone.x + zone.w / 2;
+              const cy = zone.y + zone.h / 2;
+              const r = Math.min(zone.w, zone.h) * 0.32;
+              return (
+                <g key={`x-${zone.id}`} stroke="#DC2626" strokeWidth="5" strokeLinecap="round">
+                  <rect x={zone.x} y={zone.y} width={zone.w} height={zone.h} rx="6" fill="#FEF2F2" fillOpacity="0.85" strokeWidth="3" />
+                  <path d={`M${cx - r} ${cy - r} L${cx + r} ${cy + r} M${cx + r} ${cy - r} L${cx - r} ${cy + r}`} />
+                </g>
+              );
+            })}
+
+          {route && route.length > 1 && (
+            <>
+              <polyline
+                points={route.map(([x, y]) => `${x},${y}`).join(' ')}
+                fill="none"
+                stroke="#2563EB"
+                strokeWidth="10"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <polyline
+                points={route.map(([x, y]) => `${x},${y}`).join(' ')}
+                fill="none"
+                stroke="#FFFFFF"
+                strokeWidth="2.5"
+                strokeDasharray="3 10"
+                strokeLinecap="round"
+              />
+            </>
+          )}
+
+          {youAt && (
+            <g>
+              <circle cx={youAt[0]} cy={youAt[1]} r="20" fill="#2563EB" opacity="0.2" />
+              <circle cx={youAt[0]} cy={youAt[1]} r="10" fill="#2563EB" stroke="#FFFFFF" strokeWidth="3" />
+              {youLabel && (
+                <text x={youAt[0] + 26} y={youAt[1] + 5} fontSize="15" fontWeight={800} fill="#1D4ED8">
+                  {youLabel}
+                </text>
+              )}
             </g>
-          );
-        })}
+          )}
+        </g>
       </svg>
     </div>
   );

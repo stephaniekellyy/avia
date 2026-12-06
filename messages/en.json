@@ -9,7 +9,11 @@
     "languageLabel": "Language",
     "languageIndonesian": "Bahasa Indonesia",
     "languageEnglish": "English",
-    "taskOnePlaceholder": "Demo build. Data is not persisted yet."
+    "taskOnePlaceholder": "Demo build. Data is not persisted yet.",
+    "menu": "Menu",
+    "quickNavigation": "Quick navigation",
+    "footer": "Demo build for the BINUS Syahdan building. Data is simulated.",
+    "back": "Back"
   },
   "nav": {
     "home": "Home",
@@ -17,14 +21,13 @@
     "sos": "SOS",
     "requests": "My Requests",
     "map": "Building Map",
-    "adminZones": "Zone Registry",
-    "navigation": "Routing",
-    "facilities": "Facilities",
-    "report": "Report",
+    "adminZones": "Zones & Wi-Fi",
+    "navigation": "Accessible Route",
+    "facilities": "Facility Status",
+    "report": "Report an Issue",
     "profile": "Profile",
-    "guard": "Guard",
-    "admin": "Admin",
-    "designSystem": "Design System"
+    "guard": "Guard Queue",
+    "admin": "Admin Dashboard"
   },
   "roles": {
     "user": "Person with a disability",
@@ -46,10 +49,10 @@
   "landing": {
     "title": "Welcome to Avia",
     "intro": "Request help, find step-free routes, and check facility status in the BINUS Syahdan building.",
-    "carouselLabel": "Information banner",
-    "prev": "Previous banner",
-    "next": "Next banner",
-    "slideOf": "Banner {current} of {total}",
+    "carouselLabel": "Information",
+    "prev": "Previous",
+    "next": "Next",
+    "slideOf": "Item {current} of {total}",
     "slides": [
       {
         "title": "Help in one tap",
@@ -73,15 +76,46 @@
     "demoNoteBody": "This is a prototype. Help requests, facility status and notifications are simulated and are not sent to real guards."
   },
   "features": {
-    "help": { "title": "Request Help", "body": "Wheelchair, stairs, escort or medical." },
-    "sos": { "title": "Emergency SOS", "body": "Alert every guard at once." },
-    "map": { "title": "Building Map", "body": "Four floor plans, zones and QR/NFC points." },
-    "navigation": { "title": "Accessible Routing", "body": "Step-free routes using lifts and ramps." },
-    "facilities": { "title": "Facility Status", "body": "Lifts, ramps, automatic doors and toilets." },
-    "report": { "title": "Report a Barrier", "body": "Report obstacles or broken facilities." },
-    "guard": { "title": "Guard App", "body": "Incoming request queue for security staff." },
-    "admin": { "title": "Admin Dashboard", "body": "Reports and monitoring for the building manager." },
-    "designSystem": { "title": "Design System", "body": "Avia colour tokens and components." }
+    "help": {
+      "title": "Request Help",
+      "body": "Wheelchair, stairs, escort, medical."
+    },
+    "sos": {
+      "title": "Emergency SOS",
+      "body": "Alert every guard at once."
+    },
+    "map": {
+      "title": "Building Map",
+      "body": "Four floor plans and QR points."
+    },
+    "navigation": {
+      "title": "Accessible Route",
+      "body": "Step-free routing."
+    },
+    "facilities": {
+      "title": "Facility Status",
+      "body": "Lifts, ramps, doors, toilets."
+    },
+    "report": {
+      "title": "Report an Issue",
+      "body": "Report accessibility barriers."
+    },
+    "guard": {
+      "title": "Guard Queue",
+      "body": "Incoming requests for security."
+    },
+    "admin": {
+      "title": "Admin Dashboard",
+      "body": "Building reports and monitoring."
+    },
+    "requests": {
+      "title": "My Requests",
+      "body": "History and live status."
+    },
+    "profile": {
+      "title": "Accessibility Profile",
+      "body": "Set your needs once."
+    }
   },
   "needs": {
     "wheelchair": "Wheelchair user",
@@ -97,7 +131,7 @@
   },
   "help": {
     "title": "Request help",
-    "intro": "Choose the kind of help you need. You can change the location if it looks wrong.",
+    "intro": "Choose the kind of help you need. The location is filled in for you and can still be changed.",
     "chooseType": "Help type",
     "types": {
       "wheelchair": "Push my wheelchair",
@@ -130,7 +164,14 @@
     "accepted": "Accepted by guard Budi",
     "onTheWay": "Guard is on the way to you",
     "reset": "Make a new request",
-    "statusHeading": "Request status"
+    "statusHeading": "Request status",
+    "hints": {
+      "wheelchair": "Help moving between areas",
+      "stairs": "Assistance on stairs",
+      "escort": "Walk with me to a room",
+      "medical": "I feel unwell",
+      "other": "Describe it in the note"
+    }
   },
   "sos": {
     "title": "Emergency SOS",
@@ -141,22 +182,32 @@
     "locationHeading": "Location that will be shared",
     "noLocationStillSends": "The SOS is sent even if your location was not detected. A guard will contact you.",
     "notified": "Will be notified",
-    "fanoutNote": "Unlike an ordinary request, an SOS is not given to a single guard: it appears at the top of every guard's queue."
+    "fanoutNote": "Unlike an ordinary request, an SOS is not given to a single guard: it appears at the top of every guard's queue.",
+    "fanoutCount": "{count} recipients notified at once"
   },
   "navigation": {
-    "title": "Accessible routing",
-    "intro": "Route from the Main Lobby to room L3A without stairs.",
-    "routeHeading": "Main Lobby to L3A",
+    "title": "Accessible route",
+    "intro": "Step-free route from the West Lift to Room L1C on Floor 1.",
+    "routeHeading": "Route steps",
     "stepFree": "Step-free",
-    "duration": "About 7 minutes",
-    "warning": "East J-Block lift is out of service",
+    "duration": "About 3 minutes",
+    "warning": "East Lift is out of service",
     "steps": [
-      "From the Main Lobby, continue straight 20 metres past the Clinic.",
-      "Turn right towards the West Lift Lobby.",
-      "Take the West L-Block lift to Floor 3.",
-      "Leave the lift and turn left into the L3 corridor.",
-      "Room L3A is 15 metres ahead on your right."
-    ]
+      "From the West Lift, step out into the L corridor.",
+      "Turn right towards rooms L1A to L1F.",
+      "Pass L1A and L1B on your right.",
+      "Room L1C is 8 metres ahead on your right."
+    ],
+    "planLabel": "Floor 1 plan with the step-free route to L1C",
+    "you": "You",
+    "instruction": "In 12 m, turn right",
+    "instructionHint": "The West Lift is on your left. The L corridor leads to L1C.",
+    "guidanceHeading": "Guidance",
+    "voiceOn": "Voice on",
+    "hapticOn": "Haptic on",
+    "repeat": "Repeat instruction",
+    "summaryTime": "3 min - 120 m",
+    "summaryDetail": "No stairs - 1 lift"
   },
   "facilities": {
     "title": "Facility status",
@@ -164,12 +215,18 @@
     "caption": "BINUS Syahdan building facility status",
     "colFacility": "Facility",
     "colFloor": "Floor",
-    "colStatus": "Status"
+    "colStatus": "Status",
+    "status": {
+      "operational": "Operational",
+      "degraded": "Degraded",
+      "outOfService": "Out of service"
+    },
+    "routingNote": "Facilities that are out of service are avoided automatically when Avia builds your route."
   },
   "report": {
-    "title": "Report a barrier",
+    "title": "Report an issue",
     "intro": "Report accessibility barriers so the building manager can fix them.",
-    "whatLabel": "What is broken or blocking the way?",
+    "whatLabel": "Describe the problem",
     "whatPlaceholder": "For example: the ramp is blocked by motorcycles",
     "locationLabel": "Location",
     "zones": [
@@ -186,10 +243,22 @@
       "medium": "Moderate",
       "high": "Severe - completely blocked"
     },
-    "submit": "Send report",
+    "submit": "Submit report",
     "submitted": "Report sent",
-    "submittedBody": "Your report has been passed to the maintenance team. The facility status updates once it has been checked.",
-    "another": "Submit another report"
+    "submittedBody": "Your report has been passed to the maintenance team. Facility status updates once it has been checked.",
+    "another": "Submit another report",
+    "kindLabel": "What is wrong?",
+    "kinds": {
+      "lift": "Lift",
+      "ramp": "Ramp",
+      "door": "Door",
+      "toilet": "Accessible toilet",
+      "tactile": "Tactile path",
+      "parking": "Parking",
+      "other": "Other"
+    },
+    "notifyLabel": "Notify me when it is fixed",
+    "ticket": "Ticket"
   },
   "profile": {
     "title": "My profile",
@@ -201,7 +270,29 @@
     "needsHint": "Select everything that applies. This is only shared with a guard when you request help.",
     "save": "Save profile",
     "privacyHeading": "Privacy",
-    "privacyBody": "Disability data is sensitive personal data. In this demo build nothing is stored on a server."
+    "privacyBody": "Disability data is sensitive personal data. In this demo build nothing is stored on a server.",
+    "signInFirst": "Sign in with a demo account to view and set an accessibility profile.",
+    "expired": "Temporary profile has expired",
+    "displayHeading": "Display and alerts",
+    "switches": {
+      "highContrast": "High contrast",
+      "largeText": "Large text",
+      "simplifiedUi": "Simplified UI",
+      "visualAlerts": "Visual and vibration alerts",
+      "voiceGuidance": "Voice guidance"
+    },
+    "switchHints": {
+      "highContrast": "Stronger colours",
+      "largeText": "Bigger text size",
+      "simplifiedUi": "Fewer options, bigger buttons",
+      "visualAlerts": "Flash the screen for alarms",
+      "voiceGuidance": "Instructions read aloud"
+    },
+    "safetyHeading": "Safety",
+    "evacOptIn": "Priority evacuation list",
+    "evacOptInHint": "Responders see your last zone only during an emergency.",
+    "emergencyContact": "Emergency contact",
+    "emergencyContactValue": "Mrs Sari - 0812-xxxx-210"
   },
   "requestStatuses": {
     "sent": "Request sent",
@@ -213,7 +304,7 @@
   },
   "requestStatus": {
     "title": "Request status",
-    "reference": "Reference",
+    "reference": "Ref.",
     "progressHeading": "Progress",
     "stepDone": "done",
     "stepPending": "pending",
@@ -222,7 +313,9 @@
     "awaitingGuard": "Waiting for a guard",
     "unknownLocation": "Location not confirmed",
     "confirmDone": "Confirm help completed",
-    "cancel": "Cancel request"
+    "cancel": "Cancel request",
+    "minutesElapsed": "minutes elapsed",
+    "awaitingGuardHint": "Your request is being routed"
   },
   "requestsList": {
     "title": "My requests",
@@ -246,7 +339,8 @@
     "accept": "Accept",
     "onTheWay": "On the way",
     "arrived": "Arrived",
-    "complete": "Complete"
+    "complete": "Complete",
+    "appLabel": "Guard app"
   },
   "admin": {
     "title": "Building Manager Dashboard",
@@ -272,45 +366,57 @@
     "seed": "Add sample data",
     "clear": "Clear data",
     "storageFile": "Storage: JSON file",
-    "storageMemory": "Storage: in-memory (temporary)"
-  },
-  "designSystem": {
-    "title": "Avia Design System",
-    "intro": "Colour tokens, typography and base components with their measured contrast ratios.",
-    "paletteHeading": "Palette and contrast ratios",
-    "colPair": "Pair",
-    "colMeasured": "Measured",
-    "colRequired": "Required",
-    "colResult": "Result",
-    "pass": "Pass",
-    "fail": "Fail",
-    "typographyHeading": "Typography scale",
-    "buttonsHeading": "Buttons and target sizes",
-    "statusHeading": "Status labels",
-    "paletteTable": "Contrast ratio table",
-    "targetNote": "Minimum target is 44x44 px, and 48x48 px for help and SOS actions."
+    "storageMemory": "Storage: in-memory (temporary)",
+    "kpiOpenNote": "{sos} SOS active",
+    "kpiTotalNote": "{done} completed",
+    "kpiTarget": "SLA target 60 seconds",
+    "kpiCompleteNote": "From sent to completed",
+    "kpiFacilities": "Facility issues",
+    "kpiFacilitiesNote": "Affecting routing",
+    "kpiZones": "Mapped zones",
+    "kpiZonesNote": "{floors} floors",
+    "guardsHeading": "Guard response times",
+    "guardsBody": "Median time from a request being sent to being accepted.",
+    "slaNote": "SLA target: accept within 60 seconds.",
+    "legendFewer": "Fewer",
+    "legendMore": "More",
+    "insight": "Insight",
+    "insightBody": "{zone} generates the most help requests, making it the first candidate for a facility fix.",
+    "viewZones": "View zone registry"
   },
   "map": {
-    "title": "Building Map & Zones",
-    "intro": "Choose a floor, then pick a zone on the plan or from the list below it.",
+    "title": "Building Map",
+    "intro": "The official BINUS Syahdan floor plans. Choose a floor, then pick a room on the plan or in the list.",
     "chooseFloor": "Choose a floor",
     "planLabel": "{floor} plan",
-    "zoneListHeading": "Zone list",
-    "detailHeading": "Zone detail",
-    "nothingSelected": "No zone selected yet.",
+    "zoneListHeading": "Rooms",
+    "detailHeading": "Room details",
+    "nothingSelected": "Pick a room on the plan or in the list.",
     "code": "Code",
     "type": "Type",
     "pointsHeading": "QR / NFC points",
     "noPoints": "No QR or NFC plate in this zone yet.",
     "qrOnly": "QR",
     "qrAndNfc": "QR + NFC",
-    "simHeading": "Wi-Fi simulation",
+    "simHeading": "Attendance Wi-Fi simulation",
     "simulated": "SIMULATED",
-    "simBody": "Browsers cannot read a BSSID or scan Wi-Fi, and the campus Wi-Fi controller is not connected. Pick an access point below to imitate Wi-Fi location detection.",
-    "simApLabel": "Associated access point",
+    "simBody": "Like the campus Wi-Fi attendance, your location comes from the room Wi-Fi you join. Browsers cannot read it, so pick the room Wi-Fi here.",
+    "simApLabel": "Connected to room Wi-Fi",
     "simNone": "Not connected",
-    "simApply": "Apply",
-    "simClear": "Clear stored location"
+    "simApply": "Connect",
+    "simClear": "Disconnect and clear location",
+    "planScroll": "{floor} plan area, scrollable",
+    "legendTitle": "Plan legend",
+    "legendRoom": "Room",
+    "legendLift": "Lift / toilet",
+    "legendParking": "Motorcycle park",
+    "legendAssembly": "Assembly point",
+    "legendBlocked": "Out of service",
+    "search": "Search rooms",
+    "searchPlaceholder": "Search, e.g. L1C",
+    "noResults": "No matching rooms.",
+    "apLabel": "Room Wi-Fi",
+    "simCurrent": "Connected to {ap}"
   },
   "zoneTypes": {
     "classroom": "Classroom",
@@ -340,7 +446,8 @@
       "wifi": "Wi-Fi",
       "manual": "chosen manually",
       "unknown": "unknown"
-    }
+    },
+    "unknownShort": "Join a room Wi-Fi or scan a QR plate"
   },
   "scan": {
     "title": "Request help at this point",
@@ -394,5 +501,58 @@
     "operational": "Operational",
     "degraded": "Degraded",
     "outOfService": "Out of service"
+  },
+  "navShort": {
+    "home": "Home",
+    "help": "Help",
+    "sos": "SOS",
+    "requests": "Requests",
+    "map": "Map",
+    "navigation": "Route",
+    "facilities": "Facilities",
+    "report": "Report",
+    "profile": "Profile",
+    "guard": "Queue",
+    "admin": "Dashboard",
+    "adminZones": "Zones"
+  },
+  "navGroups": {
+    "assist": "Assistance",
+    "building": "Building",
+    "operations": "Operations",
+    "account": "Account"
+  },
+  "home": {
+    "greeting": "Welcome,",
+    "guest": "Guest",
+    "signInCta": "Sign in",
+    "changeLocation": "Change",
+    "requestHelp": "Request Help",
+    "requestHelpHint": "One tap, the nearest guard is notified",
+    "sos": "Emergency SOS",
+    "sosHold": "Hold 1.5 s",
+    "quickHeading": "Quick access",
+    "moreHeading": "More features",
+    "profileHeading": "My profile",
+    "profileEdit": "Edit profile",
+    "profileExpired": "Temporary profile has expired",
+    "notSignedIn": "You are not signed in. Choose a demo account to see a profile and accessibility needs.",
+    "facilityAlert": "{name} is out of service.",
+    "facilityAlertBody": "Your routes are redirected to another facility automatically.",
+    "facilityAlertLink": "View facility status",
+    "slides": [
+      {
+        "title": "Help in one tap",
+        "body": "Choose the kind of help you need, your location is sent automatically, and the nearest guard is notified."
+      },
+      {
+        "title": "Step-free routes",
+        "body": "Avia picks routes that use lifts and ramps, avoiding any facility that is out of service."
+      },
+      {
+        "title": "Emergency SOS",
+        "body": "Hold the SOS button for 1.5 seconds to alert every guard and the security post at once."
+      }
+    ]
   }
 }
